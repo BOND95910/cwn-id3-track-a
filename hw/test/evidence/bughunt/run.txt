@@ -1,0 +1,257 @@
+# D5 bug hunt · 2026-12-15 14:39 (Asia/Bangkok) · web restarted with: BUG_MODE=1 docker compose -p cwn-a-e2e up -d web
+# docker compose -p cwn-a-e2e exec -T web printenv BUG_MODE -> 1
+# command: VIDEO=off RESULTS_JSON=../evidence/bughunt/results.json npx playwright test
+
+Running 80 tests using 1 worker
+
+  ✓   1 01-rules.spec.ts:33:3 › TC-R1-1 R1 สต็อกรวมต่ำกว่าเส้น 10 (T 9) (2.6s)
+  ✓   2 01-rules.spec.ts:33:3 › TC-R1-2 R1 เท่ากับเส้น 10 (T 10) (2.2s)
+  ✓   3 01-rules.spec.ts:33:3 › TC-R1-3 R1 สูงกว่าเส้น 10 (T 11) (2.2s)
+  ✓   4 01-rules.spec.ts:33:3 › TC-R1-4 R1 ต่ำกว่าเส้น 20 (T 19) (2.3s)
+  ✘   5 01-rules.spec.ts:33:3 › TC-R1-5 R1 เท่ากับเส้น 20 (T 20) (7.2s)
+  ✓   6 01-rules.spec.ts:33:3 › TC-R1-6 R1 สูงกว่าเส้น 20 (T 21) (2.2s)
+  ✓   7 01-rules.spec.ts:33:3 › TC-R2-1 R2 ยี่ห้อหมด (N 0) (2.2s)
+  ✓   8 01-rules.spec.ts:33:3 › TC-R3-1 R3 ใกล้หมด N 1 (2.2s)
+  ✓   9 01-rules.spec.ts:33:3 › TC-R3-2 R3 ใกล้หมด N 2 (2.1s)
+  ✘  10 01-rules.spec.ts:33:3 › TC-R3-3 R3 เท่ากับเส้น N = 3 (7.2s)
+  ✓  11 01-rules.spec.ts:33:3 › TC-R3-4 R3 สูงกว่าเส้น N = 3 (2.2s)
+  ✓  12 01-rules.spec.ts:33:3 › TC-R4-1 R4 ภาพว่าง T 0 (2.2s)
+  ✓  13 01-rules.spec.ts:33:3 › TC-R4-2 R4 เท่ากับเส้นล่าง T 1 (2.2s)
+  ✓  14 01-rules.spec.ts:33:3 › TC-R4-3 R4 สูงกว่าเส้นล่าง T 2 (2.1s)
+  ✓  15 01-rules.spec.ts:33:3 › TC-R4-4 R4 ต่ำกว่าเส้นบน T 44 (2.2s)
+  ✓  16 01-rules.spec.ts:33:3 › TC-R4-5 R4 เท่ากับเส้นบน T 45 (2.2s)
+  ✓  17 01-rules.spec.ts:33:3 › TC-R4-6 R4 สูงกว่าเส้นบน T 46 (2.2s)
+  ✓  18 01-rules.spec.ts:33:3 › TC-PRI-1 G7 R2 (ALERT) ชน R4 (INVALID) (2.1s)
+  ✓  19 01-rules.spec.ts:33:3 › TC-PRI-2 G7 R3 (WARN) ชน R4 (INVALID) (2.1s)
+  ✓  20 01-rules.spec.ts:33:3 › TC-MOCK-1 ชื่อไฟล์ไม่ตรงรูปแบบใช้ค่าตั้งต้น (2.1s)
+  ✓  21 01-rules.spec.ts:33:3 › TC-PRI-3 G7 R1 (ALERT) ชน R3 (WARN) ไม่ลดระดับ (2.1s)
+  ✓  22 01-rules.spec.ts:48:1 › TC-MOCK-2 mock อ่านข้อความต่อท้ายได้ และค่าเกิน 999 ใช้ค่าตั้งต้น (2.2s)
+  ✓  23 02-common.spec.ts:15:1 › TC-G1-1 G1 ชุดว่าง 0 รายการถูกปฏิเสธ (2.3s)
+  ✓  24 02-common.spec.ts:32:1 › TC-G1-2 G1 เส้นล่าง 1 รายการรับ (2.1s)
+  ✓  25 02-common.spec.ts:40:1 › TC-G1-3 G1 เท่ากับเส้นบน 30 รายการรับ และจบเร็ว (3.8s)
+  ✓  26 02-common.spec.ts:57:1 › TC-G1-4 G1 สูงกว่าเส้นบน 31 รายการปฏิเสธทั้งชุด (2.1s)
+  ✓  27 02-common.spec.ts:66:1 › TC-G2-1 G2 ขนาดพอดี 5,242,880 ไบต์รับ (2.5s)
+  ✓  28 02-common.spec.ts:80:3 › TC-G2-2 G2 เกิน 1 ไบต์ (5,242,881) ปฏิเสธทั้งชุด (2.4s)
+  ✓  29 02-common.spec.ts:80:3 › TC-G2-3 G2 ไม่ใช่ภาพ (นามสกุล .jpg) ปฏิเสธทั้งชุด (2.1s)
+  ✓  30 02-common.spec.ts:89:1 › TC-G2-4 G2 PNG จริง และ 5,242,879 ไบต์รับ (2.4s)
+  ✓  31 02-common.spec.ts:99:1 › TC-G3-1 G3 ชุดด่วน 4 รายการรับ (2.2s)
+  ✓  32 02-common.spec.ts:111:1 › TC-G3-2 G3 ชุดด่วนเท่ากับเส้น 5 รายการรับ (2.1s)
+  ✓  33 02-common.spec.ts:121:1 › TC-G3-3 G3 ชุดด่วน 6 รายการปฏิเสธทั้งชุด (2.1s)
+  ✓  34 02-common.spec.ts:129:1 › TC-G3-4 G3 ใช้กับชุดด่วนเท่านั้น (ชุดปกติ 6 รายการรับ) (2.1s)
+  ✘  35 02-common.spec.ts:147:1 › TC-G4-1 G4 ลำดับ 4 : 1 ขณะมีปกติรอ (ด่วนติดกัน 3 → ด่วนต่อได้ · 4 → ต้องปกติ) (5.5s)
+  ✓  36 02-common.spec.ts:174:1 › TC-G4-2 G4 ไม่มีปกติรอ → ด่วนติดกันเกิน 4 ได้ (4.9s)
+  ✓  37 02-common.spec.ts:188:1 › TC-G5-1 G5 ล้มเหลว 2 ครั้งแล้วครั้งที่ 3 สำเร็จ (4.0s)
+  ✓  38 02-common.spec.ts:198:1 › TC-G5-2 G5 ล้มเหลวครบ 3 ครั้ง → ERROR ไม่มีครั้งที่ 4 · รายการอื่นไม่ถูกรอ (7.0s)
+  ✓  39 02-common.spec.ts:213:1 › TC-G5-3 G5 ส่งรายการที่ ERROR ใหม่ได้เป็นรายการใหม่ (5.1s)
+  ✓  40 02-common.spec.ts:240:3 › TC-G6-1 G6 ต่ำกว่าเส้น P + n = 199 รับ (2.5s)
+  ✓  41 02-common.spec.ts:240:3 › TC-G6-2 G6 เท่ากับเส้น P + n = 200 รับ (2.5s)
+  ✓  42 02-common.spec.ts:254:1 › TC-G6-3 G6 สูงกว่าเส้น P + n = 201 → 429 + Retry-After: 60 ทั้งระบบ (2.7s)
+  ✓  43 02-common.spec.ts:270:1 › TC-G6-4 G6 ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธ (2.7s)
+  ✓  44 02-common.spec.ts:284:1 › TC-G6-5 G6 สูตร Retry-After เส้นกลุ่มละ 8 (208 · 209 · 216 · 217) (4.9s)
+  ✓  45 02-common.spec.ts:330:3 › TC-G8-1 G8 เหตุผล 9 ตัวอักษรถูกปฏิเสธ (5.7s)
+  ✓  46 02-common.spec.ts:330:3 › TC-G8-2 G8 เหตุผล 10 ตัวอักษรรับ เก็บสถานะเดิม (3.2s)
+  ✓  47 02-common.spec.ts:330:3 › TC-G8-3 G8 เหตุผล 11 ตัวอักษรรับ (3.2s)
+  ✓  48 02-common.spec.ts:330:3 › TC-G8-4 G8 นับหลังตัดช่องว่างหัวท้าย (5.7s)
+  ✓  49 02-common.spec.ts:350:1 › TC-G8-5 G8 เฉพาะผู้ตรวจทาน: staff1 ไม่เห็นปุ่ม · staff1/admin1 เรียก API ได้ 403 (5.9s)
+  ✓  50 02-common.spec.ts:374:1 › TC-G8-6 G8 แก้ซ้ำ 2 ครั้ง สถานะเดิมยังเป็นค่าก่อนแก้ครั้งแรก (4.1s)
+  ✓  51 02-common.spec.ts:394:1 › TC-G9-1 G9 ตัวหารเป็น 0 แสดง NA · ไม่นับ INVALID/ERROR (2.7s)
+  ✓  52 02-common.spec.ts:403:1 › TC-G9-2 G9 ปัดครึ่งขึ้น 6.25 → 6.3 (2.5s)
+  ✓  53 02-common.spec.ts:413:1 › TC-G9-3 G9 ใช้สถานะหลังแก้ · total ไม่เปลี่ยน (3.4s)
+  ✓  54 02-common.spec.ts:429:1 › TC-G9-4 G9 วันของรายการ: report-date ค่าเริ่มต้นวันนี้ (Asia/Bangkok) · วันอื่นไม่มีรายการ (2.8s)
+  ✓  55 02-common.spec.ts:450:3 › TC-G10-1 G10 ต่ำกว่าเกณฑ์ 0.1 (59.9) → แดง (9.9s)
+  ✓  56 02-common.spec.ts:450:3 › TC-G10-2 G10 เท่ากับเกณฑ์ 60.0 → ไม่แดง (2.5s)
+  ✓  57 02-common.spec.ts:450:3 › TC-G10-3 G10 สูงกว่าเกณฑ์ 0.1 (60.1) → ไม่แดง (9.9s)
+  ✓  58 02-common.spec.ts:462:1 › TC-G11-1 G11 CSV คอลัมน์ถูกและตรงกับ report-row (4.3s)
+  ✓  59 02-common.spec.ts:491:1 › TC-G12-1 G12 พนักงานขายเห็นเฉพาะเขตตัวเอง (2.6s)
+  ✓  60 02-common.spec.ts:504:1 › TC-G12-2 G12 พนักงานขายเข้า /report และ /telemetry ไม่ได้ (3.1s)
+  ✘  61 02-common.spec.ts:523:1 › TC-G12-3 G12 ผู้ดูแลระบบดู /telemetry อย่างเดียว (9.0s)
+  ✓  62 02-common.spec.ts:539:1 › TC-G12-4 G12 ผู้ตรวจทานเห็นทุกเขต แก้ผลได้ ดูรายงานได้ (3.5s)
+  ✓  63 02-common.spec.ts:556:1 › TC-G12-5 G12 ผู้ไม่ได้ล็อกอินถูกกันทั้งหน้าและ API (4.9s)
+  ✓  64 03-system.spec.ts:11:1 › TC-AUTH-1 ล็อกอินได้ครบ 4 บัญชี (4.7s)
+  ✓  65 03-system.spec.ts:25:1 › TC-AUTH-2 รหัสผ่านผิดเข้าไม่ได้ (1.3s)
+  ✓  66 03-system.spec.ts:39:1 › TC-SYS-1 Health check และ build-stamp (2.8s)
+  ✓  67 03-system.spec.ts:55:1 › TC-OUT-1 Outbox: รับแล้วเป็น QUEUED ก่อนถูกหยิบ (3.7s)
+  ✓  68 03-system.spec.ts:73:1 › TC-DSP-1 Dispatcher บันทึก X-Request-Id/X-Upstream ตามที่ NGINX ส่ง (2.4s)
+  ✓  69 03-system.spec.ts:93:1 › TC-RES-1 หน้าผล: รายการใหม่อยู่บน และมี data-* ครบ 9 ตัว (2.9s)
+  ✓  70 03-system.spec.ts:105:1 › TC-RES-2 หน้าผลไม่แบ่งหน้า ≥ 300 แถว (18.7s)
+  ✘  71 03-system.spec.ts:118:1 › TC-TEL-1 telemetry-pending นับเฉพาะรายการปกติที่ค้าง (4.0s)
+  ✓  72 03-system.spec.ts:143:1 › TC-LB-1 กระจายงานไป 2 upstream (least_conn) (4.4s)
+  ✓  73 03-system.spec.ts:173:1 › TC-SEC-1 NGINX ปฏิเสธคำขอที่ไม่มีหรือผิด Bearer key (3.9s)
+  ✓  74 03-system.spec.ts:189:1 › TC-API-1 Test API ต้องมี X-Test-Key และ reset ล้างข้อมูลจริง (4.1s)
+  ✓  75 03-system.spec.ts:217:1 › TC-BUG-1 ไม่มีคำใบ้ BUG_MODE บนหน้าเว็บและ API (4.6s)
+  ✓  76 03-system.spec.ts:232:1 › TC-FO-1 Failover: หยุด mock-ai-1 แล้วงานยังสำเร็จครบ (22.6s)
+  ✓  77 04-g5-timing.spec.ts:15:3 › TC-G5-4 G5 เส้นเวลา: ตอบครบที่ 59 วินาที → สำเร็จ (1.4m)
+  ✓  78 04-g5-timing.spec.ts:15:3 › TC-G5-5 G5 เส้นเวลา: ตอบครบที่วินาทีที่ 60 (ไม่เกิน 60.0 วินาที) → สำเร็จ (1.4m)
+  ✓  79 04-g5-timing.spec.ts:15:3 › TC-G5-6 G5 เส้นเวลา: ตอบครบที่ 61 วินาที → ไม่สำเร็จ ครบ 3 ครั้ง → ERROR (3.4m)
+  -  80 05-art.spec.ts:25:1 › TC-ART-1 ผลการเทรนครบตามกติกา (ตรวจไฟล์ใน repository)
+
+
+  1) 01-rules.spec.ts:33:3 › TC-R1-5 R1 เท่ากับเส้น 20 (T 20) ──────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-testid="result-row"][data-item="a8_f6_s6.jpg"]')
+    Expected: "OK"
+    Received: "WARN"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-testid="result-row"][data-item="a8_f6_s6.jpg"]') with timeout 5000ms
+      - waiting for locator('[data-testid="result-row"][data-item="a8_f6_s6.jpg"]')
+        14 × locator resolved to <tr data-seq="1" data-unit="U1" data-attempts="1" data-status="WARN" data-urgent="false" data-testid="result-row" data-item="a8_f6_s6.jpg" data-original-status="WARN" data-upstream="172.25.0.3:8101" class="border-t border-slate-100 align-top" data-id="34d82345-e6f2-439a-ac86-ddf322d63115" data-request-id="25fbbb9b663a86c6661029dfbefbc6ce">…</tr>
+           - unexpected value "WARN"
+
+
+      38 |     await expect(rows(page)).toHaveCount(1);
+      39 |     const r = row(page, file);
+    > 40 |     await expect(r).toHaveAttribute('data-status', status);
+         |                     ^
+      41 |     await expect(r).toHaveAttribute('data-original-status', status);
+      42 |     await expect(r).toHaveAttribute('data-unit', 'U1');
+      43 |     await expect(r).toHaveAttribute('data-urgent', 'false');
+        at C:\src\cwn-track-a\hw\test\e2e\01-rules.spec.ts:40:21
+
+    Error Context: test-results\01-rules-TC-R1-5-R1-เท่ากับเส้น-20-T-20-\error-context.md
+
+  2) 01-rules.spec.ts:33:3 › TC-R3-3 R3 เท่ากับเส้น N = 3 ──────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-testid="result-row"][data-item="a12_f12_s3.jpg"]')
+    Expected: "OK"
+    Received: "WARN"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-testid="result-row"][data-item="a12_f12_s3.jpg"]') with timeout 5000ms
+      - waiting for locator('[data-testid="result-row"][data-item="a12_f12_s3.jpg"]')
+        14 × locator resolved to <tr data-seq="1" data-unit="U1" data-attempts="1" data-status="WARN" data-urgent="false" data-testid="result-row" data-item="a12_f12_s3.jpg" data-original-status="WARN" data-upstream="172.25.0.4:8201" class="border-t border-slate-100 align-top" data-id="eb5bb1b2-bc58-4474-a063-a969ac009827" data-request-id="aab961bda929cc52044c5d937929cbf1">…</tr>
+           - unexpected value "WARN"
+
+
+      38 |     await expect(rows(page)).toHaveCount(1);
+      39 |     const r = row(page, file);
+    > 40 |     await expect(r).toHaveAttribute('data-status', status);
+         |                     ^
+      41 |     await expect(r).toHaveAttribute('data-original-status', status);
+      42 |     await expect(r).toHaveAttribute('data-unit', 'U1');
+      43 |     await expect(r).toHaveAttribute('data-urgent', 'false');
+        at C:\src\cwn-track-a\hw\test\e2e\01-rules.spec.ts:40:21
+
+    Error Context: test-results\01-rules-TC-R3-3-R3-เท่ากับเส้น-N-3\error-context.md
+
+  3) 02-common.spec.ts:147:1 › TC-G4-1 G4 ลำดับ 4 : 1 ขณะมีปกติรอ (ด่วนติดกัน 3 → ด่วนต่อได้ · 4 → ต้องปกติ) 
+
+    Error: urgent streak while normal items wait
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 4
+    Received:    5
+
+      161 |     if (bySeq.slice(i + 1).some((x) => x.urgent === 'false')) maxStreak = Math.max(maxStreak, streak);
+      162 |   });
+    > 163 |   expect.soft(maxStreak, 'urgent streak while normal items wait').toBeLessThanOrEqual(4);
+          |                                                                   ^
+      164 |   const n03 = Number(bySeq.find((r) => r.item === 'a8_f8_s8_n03.jpg')!.seq);
+      165 |   expect.soft(bySeq.filter((r) => r.urgent === 'true' && Number(r.seq) > n03).map((r) => r.item), 'urgent after n03').toEqual([]);
+      166 |   const urg = bySeq.filter((r) => r.urgent === 'true').map((r) => short(r.item));
+        at C:\src\cwn-track-a\hw\test\e2e\02-common.spec.ts:163:67
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+    @@ -1,18 +1,18 @@
+      Array [
+        "u01",
+        "u02",
+        "u03",
+        "u04",
+    -   "n01",
+        "u05",
+    +   "n01",
+        "u06",
+        "u07",
+        "u08",
+    -   "n02",
+        "u09",
+        "u10",
+    +   "n02",
+        "n03",
+        "n04",
+        "n05",
+        "n06",
+        "n07",
+
+      169 |   expect.soft(nor, 'FIFO normal').toEqual([...nor].sort());
+      170 |   const expected = ['u01', 'u02', 'u03', 'u04', 'n01', 'u05', 'u06', 'u07', 'u08', 'n02', 'u09', 'u10', 'n03', 'n04', 'n05', 'n06', 'n07', 'n08', 'n09', 'n10'];
+    > 171 |   expect(bySeq.map((r) => short(r.item))).toEqual(expected);
+          |                                           ^
+      172 | });
+      173 |
+      174 | test('TC-G4-2 G4 ไม่มีปกติรอ → ด่วนติดกันเกิน 4 ได้', async ({ page, request }) => {
+        at C:\src\cwn-track-a\hw\test\e2e\02-common.spec.ts:171:43
+
+    Error Context: test-results\02-common-TC-G4-1-G4-ลำดับ-75b30--ด่วนต่อได้-·-4-→-ต้องปกติ-\error-context.md
+
+  4) 02-common.spec.ts:523:1 › TC-G12-3 G12 ผู้ดูแลระบบดู /telemetry อย่างเดียว ────────────────────
+
+    Error: upstream-row shown
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('upstream-row').first()
+    Expected: visible
+    Timeout: 4000ms
+    Error: element(s) not found
+
+    Call log:
+      - upstream-row shown getByTestId('upstream-row').first() with timeout 4000ms
+      - waiting for getByTestId('upstream-row').first()
+
+
+      525 |   await page.goto('/telemetry');
+      526 |   await expect(pending(page)).toBeVisible();
+    > 527 |   await expect.soft(page.getByTestId('upstream-row').first(), 'upstream-row shown').toBeVisible({ timeout: 4000 });
+          |                                                                                     ^
+      528 |   for (const p of ['/submit', '/results', '/report']) {
+      529 |     expect.soft(await denied(page, p), p).toBe(true);
+      530 |     await page.waitForTimeout(600);
+        at C:\src\cwn-track-a\hw\test\e2e\02-common.spec.ts:527:85
+
+    Error Context: test-results\02-common-TC-G12-3-G12-ผู้ดูแลระบบดู-telemetry-อย่างเดียว\error-context.md
+
+  5) 03-system.spec.ts:118:1 › TC-TEL-1 telemetry-pending นับเฉพาะรายการปกติที่ค้าง ────────────────
+
+    Error: upstream-row before RESUME
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 2
+    Received length: 0
+    Received array:  []
+
+      127 |   const before = await upstreamRows(page);
+      128 |   note('upstream-rows-before-resume', JSON.stringify(before));
+    > 129 |   expect.soft(before, 'upstream-row before RESUME').toHaveLength(2);
+          |                                                     ^
+      130 |   for (const u of before) {
+      131 |     expect.soft(u.upstream).not.toBe('');
+      132 |     expect.soft(['up', 'down']).toContain(u.state);
+        at C:\src\cwn-track-a\hw\test\e2e\03-system.spec.ts:129:53
+
+    Error Context: test-results\03-system-TC-TEL-1-telemet-bbd71-g-นับเฉพาะรายการปกติที่ค้าง\error-context.md
+
+  Slow test file: 04-g5-timing.spec.ts (6.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  5 failed
+    01-rules.spec.ts:33:3 › TC-R1-5 R1 เท่ากับเส้น 20 (T 20) ───────────────────────────────────────
+    01-rules.spec.ts:33:3 › TC-R3-3 R3 เท่ากับเส้น N = 3 ───────────────────────────────────────────
+    02-common.spec.ts:147:1 › TC-G4-1 G4 ลำดับ 4 : 1 ขณะมีปกติรอ (ด่วนติดกัน 3 → ด่วนต่อได้ · 4 → ต้องปกติ) 
+    02-common.spec.ts:523:1 › TC-G12-3 G12 ผู้ดูแลระบบดู /telemetry อย่างเดียว ─────────────────────
+    03-system.spec.ts:118:1 › TC-TEL-1 telemetry-pending นับเฉพาะรายการปกติที่ค้าง ─────────────────
+  1 skipped
+  74 passed (11.2m)
+# after run: web BUG_MODE=1

@@ -1,0 +1,14 @@
+{
+  "name": "coolercheck-e2e",
+  "private": true,
+  "scripts": {
+    "fixtures": "python fixtures/make_fixtures.py",
+    "test": "playwright test",
+    "gif": "python -X utf8 make_gifs.py",
+    "report": "python -X utf8 make_report.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@types/node": "^22.0.0"
+  }
+}

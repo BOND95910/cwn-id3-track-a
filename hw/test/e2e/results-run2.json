@@ -1,0 +1,3541 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\src\\cwn-track-a\\hw\\test\\e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\playwright.config.ts",
+    "rootDir": "C:/src/cwn-track-a/hw/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/src/cwn-track-a/hw/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/src/cwn-track-a/hw/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\src\\cwn-track-a\\hw\\test\\e2e",
+        "snapshotDir": "C:\\src\\cwn-track-a\\hw\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 120000,
+        "use": {
+          "browserName": "chromium",
+          "baseURL": "http://127.0.0.1:3430",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "video": {
+            "mode": "off",
+            "size": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "trace": "off",
+          "screenshot": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results-run2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-rules.spec.ts",
+      "file": "01-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 R1 สต็อกรวมต่ำกว่าเส้น 10 (T 9)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2212,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:27:34.402Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-9daf4512e38fdde89efc",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-2 R1 เท่ากับเส้น 10 (T 10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2131,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:27:36.721Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-6216b28c235af0e16b10",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-3 R1 สูงกว่าเส้น 10 (T 11)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2187,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:27:38.861Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-0348ffb3da08946e2061",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-4 R1 ต่ำกว่าเส้น 20 (T 19)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2162,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:27:41.063Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-b9e5f0217f5f80a6c030",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-5 R1 เท่ากับเส้น 20 (T 20)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2149,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:27:43.235Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-fe67b54b53604fd18d59",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-6 R1 สูงกว่าเส้น 20 (T 21)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2145,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:27:45.395Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-46f16d99f50434e3956e",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-1 R2 ยี่ห้อหมด (N 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2134,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:27:47.550Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-46c8795451c0240f573c",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-1 R3 ใกล้หมด N 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2296,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:27:49.695Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-e39d46ae3f3f7c2cef35",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-2 R3 ใกล้หมด N 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2183,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:27:52.003Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-dff10a2a9dd9eb6e8660",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-3 R3 เท่ากับเส้น N = 3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2160,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:27:54.198Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-c6a196d4f96d95327675",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-4 R3 สูงกว่าเส้น N = 3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2160,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:27:56.368Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-0e12c673d640b9ea0ff8",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-1 R4 ภาพว่าง T 0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2143,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:27:58.536Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-825c971ed2047d1de961",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-2 R4 เท่ากับเส้นล่าง T 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2172,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:00.690Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-603d4b1121456a300c36",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-3 R4 สูงกว่าเส้นล่าง T 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2257,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:02.879Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-41cd21cab1a9326c5b7c",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-4 R4 ต่ำกว่าเส้นบน T 44",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2149,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:05.153Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-570b16538c5595abdcb0",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-5 R4 เท่ากับเส้นบน T 45",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2173,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:07.313Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-5ddbc3d9bccb0e83aa83",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-6 R4 สูงกว่าเส้นบน T 46",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2364,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:09.495Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-17c14d0981a2d2510bfd",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-1 G7 R2 (ALERT) ชน R4 (INVALID)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2357,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:11.872Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-e10faf0986bb7f1549b3",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-2 G7 R3 (WARN) ชน R4 (INVALID)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2236,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:14.239Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-d25e8ad9602dcf179c2a",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-MOCK-1 ชื่อไฟล์ไม่ตรงรูปแบบใช้ค่าตั้งต้น",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2293,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:16.487Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-facf71f64ea34636c4fc",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-3 G7 R1 (ALERT) ชน R3 (WARN) ไม่ลดระดับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2213,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:18.794Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-1c4bc63c7c43c8331d09",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-MOCK-2 mock อ่านข้อความต่อท้ายได้ และค่าเกิน 999 ใช้ค่าตั้งต้น",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2259,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:21.019Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-e5ead14c545585e6bbd7",
+          "file": "01-rules.spec.ts",
+          "line": 48,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "02-common.spec.ts",
+      "file": "02-common.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G1-1 G1 ชุดว่าง 0 รายการถูกปฏิเสธ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "submit-requests",
+                  "description": "[400]"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2438,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:23.316Z",
+                  "annotations": [
+                    {
+                      "type": "submit-requests",
+                      "description": "[400]"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-a8c39b8b3c24056c417a",
+          "file": "02-common.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-2 G1 เส้นล่าง 1 รายการรับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2222,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:25.770Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-203bb613fce75abe25d4",
+          "file": "02-common.spec.ts",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-3 G1 เท่ากับเส้นบน 30 รายการรับ และจบเร็ว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "elapsed-ms",
+                  "description": "2380"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3900,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:28.006Z",
+                  "annotations": [
+                    {
+                      "type": "elapsed-ms",
+                      "description": "2380"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-79d92a332d6c27fada7d",
+          "file": "02-common.spec.ts",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-4 G1 สูงกว่าเส้นบน 31 รายการปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2423,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:31.918Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-08e7cbfa1ec01106c4aa",
+          "file": "02-common.spec.ts",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-1 G2 ขนาดพอดี 5,242,880 ไบต์รับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2705,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:34.354Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-8572271901ed486f15b8",
+          "file": "02-common.spec.ts",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-2 G2 เกิน 1 ไบต์ (5,242,881) ปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2726,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:37.069Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-20f1f780d3dde61b8226",
+          "file": "02-common.spec.ts",
+          "line": 80,
+          "column": 3
+        },
+        {
+          "title": "TC-G2-3 G2 ไม่ใช่ภาพ (นามสกุล .jpg) ปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2290,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:39.807Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-3401733aadf88be6305e",
+          "file": "02-common.spec.ts",
+          "line": 80,
+          "column": 3
+        },
+        {
+          "title": "TC-G2-4 G2 PNG จริง และ 5,242,879 ไบต์รับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2683,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:42.109Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-dcafc1bd8ef3fd4c1ea8",
+          "file": "02-common.spec.ts",
+          "line": 89,
+          "column": 1
+        },
+        {
+          "title": "TC-G3-1 G3 ชุดด่วน 4 รายการรับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2453,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:44.804Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-f039bb3e5bb60ce0aa68",
+          "file": "02-common.spec.ts",
+          "line": 99,
+          "column": 1
+        },
+        {
+          "title": "TC-G3-2 G3 ชุดด่วนเท่ากับเส้น 5 รายการรับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2185,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:47.266Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-61126c5847e091d8fd25",
+          "file": "02-common.spec.ts",
+          "line": 111,
+          "column": 1
+        },
+        {
+          "title": "TC-G3-3 G3 ชุดด่วน 6 รายการปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2144,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:49.461Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-555c975dd14b5d385f1d",
+          "file": "02-common.spec.ts",
+          "line": 121,
+          "column": 1
+        },
+        {
+          "title": "TC-G3-4 G3 ใช้กับชุดด่วนเท่านั้น (ชุดปกติ 6 รายการรับ)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2235,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:51.614Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-6a167f49e9304c3486c7",
+          "file": "02-common.spec.ts",
+          "line": 129,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-1 G4 ลำดับ 4 : 1 ขณะมีปกติรอ (ด่วนติดกัน 3 → ด่วนต่อได้ · 4 → ต้องปกติ)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "seq-order",
+                  "description": "1:u01 2:u02 3:u03 4:u04 5:n01 6:u05 7:u06 8:u07 9:u08 10:n02 11:u09 12:u10 13:n03 14:n04 15:n05 16:n06 17:n07 18:n08 19:n09 20:n10"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6293,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:28:53.861Z",
+                  "annotations": [
+                    {
+                      "type": "seq-order",
+                      "description": "1:u01 2:u02 3:u03 4:u04 5:n01 6:u05 7:u06 8:u07 9:u08 10:n02 11:u09 12:u10 13:n03 14:n04 15:n05 16:n06 17:n07 18:n08 19:n09 20:n10"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-f152d3ca6a1e3a9717cd",
+          "file": "02-common.spec.ts",
+          "line": 147,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-2 G4 ไม่มีปกติรอ → ด่วนติดกันเกิน 4 ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "seq-order",
+                  "description": "1:u01 2:u02 3:u03 4:u04 5:u05 6:u06"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5032,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:00.166Z",
+                  "annotations": [
+                    {
+                      "type": "seq-order",
+                      "description": "1:u01 2:u02 3:u03 4:u04 5:u05 6:u06"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-bb39ada4cde3ccd27876",
+          "file": "02-common.spec.ts",
+          "line": 174,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-1 G5 ล้มเหลว 2 ครั้งแล้วครั้งที่ 3 สำเร็จ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4127,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:05.209Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-8fb15a1dbc855b0519f0",
+          "file": "02-common.spec.ts",
+          "line": 188,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-2 G5 ล้มเหลวครบ 3 ครั้ง → ERROR ไม่มีครั้งที่ 4 · รายการอื่นไม่ถูกรอ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7070,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:09.347Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-236d7483ff3dcc2c049b",
+          "file": "02-common.spec.ts",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-3 G5 ส่งรายการที่ ERROR ใหม่ได้เป็นรายการใหม่",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 1/1 after 1114 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5398,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:16.427Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 1/1 after 1114 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-0a4e445d2edce4675180",
+          "file": "02-common.spec.ts",
+          "line": 213,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-1 G6 ต่ำกว่าเส้น P + n = 199 รับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "rec-start",
+                  "description": "477"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:21.833Z",
+                  "annotations": [
+                    {
+                      "type": "rec-start",
+                      "description": "477"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-9100269820f95e480180",
+          "file": "02-common.spec.ts",
+          "line": 240,
+          "column": 3
+        },
+        {
+          "title": "TC-G6-2 G6 เท่ากับเส้น P + n = 200 รับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "rec-start",
+                  "description": "332"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2547,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:24.510Z",
+                  "annotations": [
+                    {
+                      "type": "rec-start",
+                      "description": "332"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-63880f221063cd747c4b",
+          "file": "02-common.spec.ts",
+          "line": 240,
+          "column": 3
+        },
+        {
+          "title": "TC-G6-3 G6 สูงกว่าเส้น P + n = 201 → 429 + Retry-After: 60 ทั้งระบบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "rec-start",
+                  "description": "416"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2832,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:27.067Z",
+                  "annotations": [
+                    {
+                      "type": "rec-start",
+                      "description": "416"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-556881be46d01730701f",
+          "file": "02-common.spec.ts",
+          "line": 254,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-4 G6 ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "rec-start",
+                  "description": "395"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2958,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:29.911Z",
+                  "annotations": [
+                    {
+                      "type": "rec-start",
+                      "description": "395"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-c64cdd802dc51326b72a",
+          "file": "02-common.spec.ts",
+          "line": 270,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-5 G6 สูตร Retry-After เส้นกลุ่มละ 8 (208 · 209 · 216 · 217)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "rec-start",
+                  "description": "340"
+                },
+                {
+                  "type": "retry-after",
+                  "description": "P+n=208: 429 Retry-After 60 | P+n=209: 429 Retry-After 120 | P+n=216: 429 Retry-After 120 | P+n=217: 429 Retry-After 180"
+                },
+                {
+                  "type": "rec-end",
+                  "description": "3512"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4950,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:32.883Z",
+                  "annotations": [
+                    {
+                      "type": "rec-start",
+                      "description": "340"
+                    },
+                    {
+                      "type": "retry-after",
+                      "description": "P+n=208: 429 Retry-After 60 | P+n=209: 429 Retry-After 120 | P+n=216: 429 Retry-After 120 | P+n=217: 429 Retry-After 180"
+                    },
+                    {
+                      "type": "rec-end",
+                      "description": "3512"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-3d3f09367bba8dfce73b",
+          "file": "02-common.spec.ts",
+          "line": 284,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-1 G8 เหตุผล 9 ตัวอักษรถูกปฏิเสธ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 1/1 after 1056 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5750,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:37.842Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 1/1 after 1056 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-598ccf53007386cacb06",
+          "file": "02-common.spec.ts",
+          "line": 330,
+          "column": 3
+        },
+        {
+          "title": "TC-G8-2 G8 เหตุผล 10 ตัวอักษรรับ เก็บสถานะเดิม",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 1/1 after 1043 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3204,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:43.600Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 1/1 after 1043 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-f361e3b077bcb1486fdf",
+          "file": "02-common.spec.ts",
+          "line": 330,
+          "column": 3
+        },
+        {
+          "title": "TC-G8-3 G8 เหตุผล 11 ตัวอักษรรับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 1/1 after 1031 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3232,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:46.812Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 1/1 after 1031 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-abb09557c414b8b77154",
+          "file": "02-common.spec.ts",
+          "line": 330,
+          "column": 3
+        },
+        {
+          "title": "TC-G8-4 G8 นับหลังตัดช่องว่างหัวท้าย",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 1/1 after 1024 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5761,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:50.053Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 1/1 after 1024 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-511248b8e19e43aa0782",
+          "file": "02-common.spec.ts",
+          "line": 330,
+          "column": 3
+        },
+        {
+          "title": "TC-G8-5 G8 เฉพาะผู้ตรวจทาน: staff1 ไม่เห็นปุ่ม · staff1/admin1 เรียก API ได้ 403",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 1/1 after 1042 ms"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1108"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5907,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:29:55.822Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 1/1 after 1042 ms"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1108"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-aa5cb086939ed22430f4",
+          "file": "02-common.spec.ts",
+          "line": 350,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-6 G8 แก้ซ้ำ 2 ครั้ง สถานะเดิมยังเป็นค่าก่อนแก้ครั้งแรก",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 1/1 after 1033 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3943,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:01.738Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 1/1 after 1033 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-6bf3d85fda79f01101df",
+          "file": "02-common.spec.ts",
+          "line": 374,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-1 G9 ตัวหารเป็น 0 แสดง NA · ไม่นับ INVALID/ERROR",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 2/2 after 1043 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2533,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:05.689Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 2/2 after 1043 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-c03e5ae752abdc7dc634",
+          "file": "02-common.spec.ts",
+          "line": 394,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-2 G9 ปัดครึ่งขึ้น 6.25 → 6.3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 16/16 after 1043 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2597,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:08.233Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 16/16 after 1043 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-f7ec6bd9e68eb62fa2ca",
+          "file": "02-common.spec.ts",
+          "line": 403,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-3 G9 ใช้สถานะหลังแก้ · total ไม่เปลี่ยน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 7/7 after 1046 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3338,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:10.845Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 7/7 after 1046 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-c621774186f978044d6a",
+          "file": "02-common.spec.ts",
+          "line": 413,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-4 G9 วันของรายการ: report-date ค่าเริ่มต้นวันนี้ (Asia/Bangkok) · วันอื่นไม่มีรายการ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 1/1 after 1035 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2650,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:14.193Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 1/1 after 1035 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-29138359257a1ba07dc9",
+          "file": "02-common.spec.ts",
+          "line": 429,
+          "column": 1
+        },
+        {
+          "title": "TC-G10-1 G10 ต่ำกว่าเกณฑ์ 0.1 (59.9) → แดง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 137/137 after 8197 ms"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "8417"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9891,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:16.852Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 137/137 after 8197 ms"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "8417"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-cb93b29178c13a0bab07",
+          "file": "02-common.spec.ts",
+          "line": 450,
+          "column": 3
+        },
+        {
+          "title": "TC-G10-2 G10 เท่ากับเกณฑ์ 60.0 → ไม่แดง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 5/5 after 1045 ms"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1105"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2504,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:26.751Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 5/5 after 1045 ms"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1105"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-55918c1403aa2ed4a81b",
+          "file": "02-common.spec.ts",
+          "line": 450,
+          "column": 3
+        },
+        {
+          "title": "TC-G10-3 G10 สูงกว่าเกณฑ์ 0.1 (60.1) → ไม่แดง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 138/138 after 8220 ms"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "8433"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10012,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:29.262Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 138/138 after 8220 ms"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "8433"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-b0cad13d8449dda961a7",
+          "file": "02-common.spec.ts",
+          "line": 450,
+          "column": 3
+        },
+        {
+          "title": "TC-G11-1 G11 CSV คอลัมน์ถูกและตรงกับ report-row",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 9/9 after 1035 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4469,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:39.283Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 9/9 after 1035 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-315ea8dec1770d0f6b2f",
+          "file": "02-common.spec.ts",
+          "line": 462,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-1 G12 พนักงานขายเห็นเฉพาะเขตตัวเอง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 3/3 after 1027 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2572,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:43.759Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 3/3 after 1027 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-982b3c444bfffdd6aa84",
+          "file": "02-common.spec.ts",
+          "line": 491,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-2 G12 พนักงานขายเข้า /report และ /telemetry ไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3114,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:46.339Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-5802ba11317e2305664a",
+          "file": "02-common.spec.ts",
+          "line": 504,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-3 G12 ผู้ดูแลระบบดู /telemetry อย่างเดียว",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8885,
+                  "error": {
+                    "message": "Error: upstream-row shown\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('upstream-row').first()\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - upstream-row shown getByTestId('upstream-row').first() with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('upstream-row').first()\u001b[22m\n",
+                    "stack": "Error: upstream-row shown\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('upstream-row').first()\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - upstream-row shown getByTestId('upstream-row').first() with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('upstream-row').first()\u001b[22m\n\n    at C:\\src\\cwn-track-a\\hw\\test\\e2e\\02-common.spec.ts:527:85",
+                    "location": {
+                      "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\02-common.spec.ts",
+                      "column": 85,
+                      "line": 527
+                    },
+                    "snippet": " \u001b[90m 525 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/telemetry'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 526 |\u001b[39m   \u001b[36mawait\u001b[39m expect(pending(page))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 527 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'upstream-row'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m,\u001b[39m \u001b[32m'upstream-row shown'\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m4000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 528 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m p \u001b[36mof\u001b[39m [\u001b[32m'/submit'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/results'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/report'\u001b[39m]) {\n \u001b[90m 529 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m denied(page\u001b[33m,\u001b[39m p)\u001b[33m,\u001b[39m p)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 530 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m600\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\02-common.spec.ts",
+                        "column": 85,
+                        "line": 527
+                      },
+                      "message": "Error: upstream-row shown\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('upstream-row').first()\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - upstream-row shown getByTestId('upstream-row').first() with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('upstream-row').first()\u001b[22m\n\n\n  525 |   await page.goto('/telemetry');\n  526 |   await expect(pending(page)).toBeVisible();\n> 527 |   await expect.soft(page.getByTestId('upstream-row').first(), 'upstream-row shown').toBeVisible({ timeout: 4000 });\n      |                                                                                     ^\n  528 |   for (const p of ['/submit', '/results', '/report']) {\n  529 |     expect.soft(await denied(page, p), p).toBe(true);\n  530 |     await page.waitForTimeout(600);\n    at C:\\src\\cwn-track-a\\hw\\test\\e2e\\02-common.spec.ts:527:85"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:49.464Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\test-results\\02-common-TC-G12-3-G12-ผู้ดูแลระบบดู-telemetry-อย่างเดียว\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\02-common.spec.ts",
+                    "column": 85,
+                    "line": 527
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-5f852872970993a47e5f",
+          "file": "02-common.spec.ts",
+          "line": 523,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-4 G12 ผู้ตรวจทานเห็นทุกเขต แก้ผลได้ ดูรายงานได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 2/2 after 1038 ms"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3497,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:30:58.780Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 2/2 after 1038 ms"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-42bb6ea4992a9a7fc983",
+          "file": "02-common.spec.ts",
+          "line": 539,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-5 G12 ผู้ไม่ได้ล็อกอินถูกกันทั้งหน้าและ API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4866,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:31:02.378Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c18849ded7bf5c47ba35-15ef4d29ad5ec3535dc0",
+          "file": "02-common.spec.ts",
+          "line": 556,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "03-system.spec.ts",
+      "file": "03-system.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-AUTH-1 ล็อกอินได้ครบ 4 บัญชี",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "cookies-staff1",
+                  "description": "cc_session httpOnly=true sameSite=Lax"
+                },
+                {
+                  "type": "cookies-staff2",
+                  "description": "cc_session httpOnly=true sameSite=Lax"
+                },
+                {
+                  "type": "cookies-reviewer1",
+                  "description": "cc_session httpOnly=true sameSite=Lax"
+                },
+                {
+                  "type": "cookies-admin1",
+                  "description": "cc_session httpOnly=true sameSite=Lax"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4685,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:31:07.262Z",
+                  "annotations": [
+                    {
+                      "type": "cookies-staff1",
+                      "description": "cc_session httpOnly=true sameSite=Lax"
+                    },
+                    {
+                      "type": "cookies-staff2",
+                      "description": "cc_session httpOnly=true sameSite=Lax"
+                    },
+                    {
+                      "type": "cookies-reviewer1",
+                      "description": "cc_session httpOnly=true sameSite=Lax"
+                    },
+                    {
+                      "type": "cookies-admin1",
+                      "description": "cc_session httpOnly=true sameSite=Lax"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-384179354403e31e1705",
+          "file": "03-system.spec.ts",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "TC-AUTH-2 รหัสผ่านผิดเข้าไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1322,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:31:11.958Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-044916fe262431cd8b4b",
+          "file": "03-system.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "TC-SYS-1 Health check และ build-stamp",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "build-stamp",
+                  "description": "STUDENT_TAG=hw-3a-omhr9x · AI_MODE=mock · commit=9ee133d · server UTC 2026-12-15T07:31:14.928Z"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2779,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:31:13.293Z",
+                  "annotations": [
+                    {
+                      "type": "build-stamp",
+                      "description": "STUDENT_TAG=hw-3a-omhr9x · AI_MODE=mock · commit=9ee133d · server UTC 2026-12-15T07:31:14.928Z"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-1ad926d2e6317a31731a",
+          "file": "03-system.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "TC-OUT-1 Outbox: รับแล้วเป็น QUEUED ก่อนถูกหยิบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3709,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:31:16.082Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-e194c891b84db410f9f8",
+          "file": "03-system.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "TC-DSP-1 Dispatcher บันทึก X-Request-Id/X-Upstream ตามที่ NGINX ส่ง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "upstream-rows",
+                  "description": "[{\"upstream\":\"172.25.0.3:8101\",\"state\":\"up\",\"count\":2},{\"upstream\":\"172.25.0.4:8201\",\"state\":\"up\",\"count\":2}]"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2325,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:31:19.804Z",
+                  "annotations": [
+                    {
+                      "type": "upstream-rows",
+                      "description": "[{\"upstream\":\"172.25.0.3:8101\",\"state\":\"up\",\"count\":2},{\"upstream\":\"172.25.0.4:8201\",\"state\":\"up\",\"count\":2}]"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-3743723bfce5f5e42c53",
+          "file": "03-system.spec.ts",
+          "line": 73,
+          "column": 1
+        },
+        {
+          "title": "TC-RES-1 หน้าผล: รายการใหม่อยู่บน และมี data-* ครบ 9 ตัว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2889,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:31:22.138Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-dc54af282cb86d3a8713",
+          "file": "03-system.spec.ts",
+          "line": 93,
+          "column": 1
+        },
+        {
+          "title": "TC-RES-2 หน้าผลไม่แบ่งหน้า ≥ 300 แถว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "seed-wait",
+                  "description": "pending 168 + 30 after 543 ms"
+                },
+                {
+                  "type": "seed-wait",
+                  "description": "pending 166 + 30 after 1581 ms"
+                },
+                {
+                  "type": "seed-wait",
+                  "description": "pending 168 + 30 after 1575 ms"
+                },
+                {
+                  "type": "seed-wait",
+                  "description": "pending 166 + 30 after 1583 ms"
+                },
+                {
+                  "type": "settle",
+                  "description": "data-total 300/300 after 11221 ms"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "17090"
+                },
+                {
+                  "type": "first-row",
+                  "description": "a8_f8_s8_m300.jpg"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18742,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:31:25.035Z",
+                  "annotations": [
+                    {
+                      "type": "seed-wait",
+                      "description": "pending 168 + 30 after 543 ms"
+                    },
+                    {
+                      "type": "seed-wait",
+                      "description": "pending 166 + 30 after 1581 ms"
+                    },
+                    {
+                      "type": "seed-wait",
+                      "description": "pending 168 + 30 after 1575 ms"
+                    },
+                    {
+                      "type": "seed-wait",
+                      "description": "pending 166 + 30 after 1583 ms"
+                    },
+                    {
+                      "type": "settle",
+                      "description": "data-total 300/300 after 11221 ms"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "17090"
+                    },
+                    {
+                      "type": "first-row",
+                      "description": "a8_f8_s8_m300.jpg"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-b42ea3ab228c54366e2d",
+          "file": "03-system.spec.ts",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "TC-TEL-1 telemetry-pending นับเฉพาะรายการปกติที่ค้าง",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "rec-start",
+                  "description": "96"
+                },
+                {
+                  "type": "upstream-rows-before-resume",
+                  "description": "[]"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3909,
+                  "error": {
+                    "message": "Error: upstream-row before RESUME\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m2\u001b[39m\nReceived length: \u001b[31m0\u001b[39m\nReceived array:  \u001b[31m[]\u001b[39m",
+                    "stack": "Error: upstream-row before RESUME\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m2\u001b[39m\nReceived length: \u001b[31m0\u001b[39m\nReceived array:  \u001b[31m[]\u001b[39m\n    at C:\\src\\cwn-track-a\\hw\\test\\e2e\\03-system.spec.ts:129:53",
+                    "location": {
+                      "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\03-system.spec.ts",
+                      "column": 53,
+                      "line": 129
+                    },
+                    "snippet": " \u001b[90m 127 |\u001b[39m   \u001b[36mconst\u001b[39m before \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m upstreamRows(page)\u001b[33m;\u001b[39m\n \u001b[90m 128 |\u001b[39m   note(\u001b[32m'upstream-rows-before-resume'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(before))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 129 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(before\u001b[33m,\u001b[39m \u001b[32m'upstream-row before RESUME'\u001b[39m)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 130 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m u \u001b[36mof\u001b[39m before) {\n \u001b[90m 131 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(u\u001b[33m.\u001b[39mupstream)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 132 |\u001b[39m     expect\u001b[33m.\u001b[39msoft([\u001b[32m'up'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'down'\u001b[39m])\u001b[33m.\u001b[39mtoContain(u\u001b[33m.\u001b[39mstate)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\03-system.spec.ts",
+                        "column": 53,
+                        "line": 129
+                      },
+                      "message": "Error: upstream-row before RESUME\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m2\u001b[39m\nReceived length: \u001b[31m0\u001b[39m\nReceived array:  \u001b[31m[]\u001b[39m\n\n  127 |   const before = await upstreamRows(page);\n  128 |   note('upstream-rows-before-resume', JSON.stringify(before));\n> 129 |   expect.soft(before, 'upstream-row before RESUME').toHaveLength(2);\n      |                                                     ^\n  130 |   for (const u of before) {\n  131 |     expect.soft(u.upstream).not.toBe('');\n  132 |     expect.soft(['up', 'down']).toContain(u.state);\n    at C:\\src\\cwn-track-a\\hw\\test\\e2e\\03-system.spec.ts:129:53"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:31:43.787Z",
+                  "annotations": [
+                    {
+                      "type": "rec-start",
+                      "description": "96"
+                    },
+                    {
+                      "type": "upstream-rows-before-resume",
+                      "description": "[]"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\test-results\\03-system-TC-TEL-1-telemet-bbd71-g-นับเฉพาะรายการปกติที่ค้าง\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\03-system.spec.ts",
+                    "column": 53,
+                    "line": 129
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-75bf2e95061e52296a15",
+          "file": "03-system.spec.ts",
+          "line": 118,
+          "column": 1
+        },
+        {
+          "title": "TC-LB-1 กระจายงานไป 2 upstream (least_conn)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "upstream-rows",
+                  "description": "[{\"upstream\":\"172.25.0.3:8101\",\"state\":\"up\",\"count\":15},{\"upstream\":\"172.25.0.4:8201\",\"state\":\"up\",\"count\":15}]"
+                },
+                {
+                  "type": "rec-end",
+                  "description": "3219"
+                },
+                {
+                  "type": "nginx-log",
+                  "description": "40 lines since test start · upstream_addr 172.25.0.4:8201 172.25.0.3:8101"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4383,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:31:48.084Z",
+                  "annotations": [
+                    {
+                      "type": "upstream-rows",
+                      "description": "[{\"upstream\":\"172.25.0.3:8101\",\"state\":\"up\",\"count\":15},{\"upstream\":\"172.25.0.4:8201\",\"state\":\"up\",\"count\":15}]"
+                    },
+                    {
+                      "type": "rec-end",
+                      "description": "3219"
+                    },
+                    {
+                      "type": "nginx-log",
+                      "description": "40 lines since test start · upstream_addr 172.25.0.4:8201 172.25.0.3:8101"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-cf67674db294bcf54668",
+          "file": "03-system.spec.ts",
+          "line": 143,
+          "column": 1
+        },
+        {
+          "title": "TC-SEC-1 NGINX ปฏิเสธคำขอที่ไม่มีหรือผิด Bearer key",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:31:52.558Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-162240439f255c762817",
+          "file": "03-system.spec.ts",
+          "line": 173,
+          "column": 1
+        },
+        {
+          "title": "TC-API-1 Test API ต้องมี X-Test-Key และ reset ล้างข้อมูลจริง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 2/2 after 1033 ms"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1103"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4070,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:31:56.507Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 2/2 after 1033 ms"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1103"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-a7bff4b76e1af1a3992e",
+          "file": "03-system.spec.ts",
+          "line": 189,
+          "column": 1
+        },
+        {
+          "title": "TC-BUG-1 ไม่มีคำใบ้ BUG_MODE บนหน้าเว็บและ API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4608,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:32:00.585Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-e00f460380f5cfe722eb",
+          "file": "03-system.spec.ts",
+          "line": 217,
+          "column": 1
+        },
+        {
+          "title": "TC-FO-1 Failover: หยุด mock-ai-1 แล้วงานยังสำเร็จครบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "rec-start",
+                  "description": "13425"
+                },
+                {
+                  "type": "upstream-rows",
+                  "description": "[{\"upstream\":\"172.25.0.3:8101\",\"state\":\"up\",\"count\":20},{\"upstream\":\"172.25.0.4:8201\",\"state\":\"down\",\"count\":0}]"
+                },
+                {
+                  "type": "rec-end",
+                  "description": "19680"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22399,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:32:05.205Z",
+                  "annotations": [
+                    {
+                      "type": "rec-start",
+                      "description": "13425"
+                    },
+                    {
+                      "type": "upstream-rows",
+                      "description": "[{\"upstream\":\"172.25.0.3:8101\",\"state\":\"up\",\"count\":20},{\"upstream\":\"172.25.0.4:8201\",\"state\":\"down\",\"count\":0}]"
+                    },
+                    {
+                      "type": "rec-end",
+                      "description": "19680"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4019595518e4e79361f6-336f0fdb97885e0e6eee",
+          "file": "03-system.spec.ts",
+          "line": 232,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "04-g5-timing.spec.ts",
+      "file": "04-g5-timing.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G5-4 G5 เส้นเวลา: ตอบครบที่ 59 วินาที → สำเร็จ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 1/1 after 59243 ms"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "66663"
+                },
+                {
+                  "type": "rec-end",
+                  "description": "67001"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 83407,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:32:27.621Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 1/1 after 59243 ms"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "66663"
+                    },
+                    {
+                      "type": "rec-end",
+                      "description": "67001"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9696e7b9a38e1214f264-58b76a42efa941689feb",
+          "file": "04-g5-timing.spec.ts",
+          "line": 15,
+          "column": 3
+        },
+        {
+          "title": "TC-G5-5 G5 เส้นเวลา: ตอบครบที่วินาทีที่ 60 (ไม่เกิน 60.0 วินาที) → สำเร็จ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 1/1 after 60367 ms"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "66014"
+                },
+                {
+                  "type": "rec-end",
+                  "description": "66367"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 83138,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:33:51.040Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 1/1 after 60367 ms"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "66014"
+                    },
+                    {
+                      "type": "rec-end",
+                      "description": "66367"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9696e7b9a38e1214f264-2ede79cd08a7c7b38ead",
+          "file": "04-g5-timing.spec.ts",
+          "line": 15,
+          "column": 3
+        },
+        {
+          "title": "TC-G5-6 G5 เส้นเวลา: ตอบครบที่ 61 วินาที → ไม่สำเร็จ ครบ 3 ครั้ง → ERROR",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "settle",
+                  "description": "data-total 1/1 after 180241 ms"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "185628"
+                },
+                {
+                  "type": "rec-end",
+                  "description": "189425"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 206268,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:35:14.194Z",
+                  "annotations": [
+                    {
+                      "type": "settle",
+                      "description": "data-total 1/1 after 180241 ms"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "185628"
+                    },
+                    {
+                      "type": "rec-end",
+                      "description": "189425"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9696e7b9a38e1214f264-8cc32f91f2c54845e05a",
+          "file": "04-g5-timing.spec.ts",
+          "line": 15,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "05-art.spec.ts",
+      "file": "05-art.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-ART-1 ผลการเทรนครบตามกติกา (ตรวจไฟล์ใน repository)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "รอระยะ M",
+                  "location": {
+                    "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\05-art.spec.ts",
+                    "line": 26,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:38:40.478Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "รอระยะ M",
+                      "location": {
+                        "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\05-art.spec.ts",
+                        "line": 26,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "6af5460203c662553416-c8b8bcc259af9e442c13",
+          "file": "05-art.spec.ts",
+          "line": 25,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T07:27:33.999Z",
+    "duration": 666679.5140000001,
+    "expected": 77,
+    "skipped": 1,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

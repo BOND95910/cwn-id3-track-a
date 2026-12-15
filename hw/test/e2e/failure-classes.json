@@ -1,0 +1,21 @@
+{
+  "TC-G12-3": {
+    "class": "แผนผิด",
+    "reason": "ขั้นอื่นผ่านทั้งหมด (/submit /results /report → /login · POST /api/submit = 403 · telemetry-pending 0) ไม่ผ่านเฉพาะ 'แสดง upstream-row' ทันทีหลัง RESET: DESIGN 6.5 + หัวข้อ 7 ส่วนที่ 3 ให้แถวมาจาก upstream_stats ที่ reset ล้าง และ data-upstream = ค่า X-Upstream ซึ่งรู้ได้หลังมีคำตอบเท่านั้น · เว็บแสดง 'ยังไม่มีคำตอบจาก upstream ใดตั้งแต่ reset' (0 แถว) ตรงกับ design",
+    "severity": null
+  },
+  "TC-TEL-1": {
+    "class": "แผนผิด",
+    "reason": "telemetry-pending = 7 ก่อน RESUME และ 0 กับผลรวม data-count = 10 ภายใน 4 วินาทีหลัง RESUME ผ่าน · ไม่ผ่านเฉพาะ 'upstream-row 2 แถวก่อน RESUME' ซึ่งตอนนั้นยังไม่มีคำตอบใดหลัง RESET จึงได้ 0 แถวตาม DESIGN 6.5 (แถว = upstream_stats ตั้งแต่ reset)",
+    "severity": null
+  },
+  "_notes": [
+    "**แผนผิด · TC-G12-3 และ TC-TEL-1:** แผนคาด `upstream-row` ทันทีหลัง `RESET` ก่อนมีคำตอบจาก upstream ใด · FR-09 / US-16 เขียนว่า \"1 แถวต่อ upstream\" แต่ DESIGN 6.5 กำหนด `data-upstream` = ค่า `X-Upstream` และ `data-count` = จำนวนคำตอบตั้งแต่ reset (ตาราง `upstream_stats` ที่ `POST /api/test/reset` ล้าง) เว็บจึงไม่มีทางรู้ที่อยู่ upstream ก่อนมีคำตอบ · แผนควรส่งงานให้มีคำตอบก่อนตรวจแถว (เช่นตรวจหลัง `RESUME`) · ไม่ได้แก้ assertion",
+    "**แผนขาดขั้น · `DELAY(ms)` (TC-G5-4 ถึง TC-G5-6):** ก่อนเขียนชุดทดสอบได้ลองทำตามแผนตรงตัว (`docker compose -p cwn-a-e2e up -d --force-recreate mock-ai-0 mock-ai-1`) แล้วพบว่า IP ของ `mock-ai-0` กับ `mock-ai-1` สลับกัน (172.25.0.3 ↔ 172.25.0.4) และ nginx โหมดจำลอง resolve ชื่อ upstream ครั้งเดียวตอนเริ่ม งาน 4 รายการถัดมาจึงเป็น `ERROR` `data-attempts=3` `data-upstream=\"detect\"` ทั้งหมด · สคริปต์จึงเพิ่ม `docker compose -p cwn-a-e2e restart nginx` หลัง recreate ทุกครั้ง (ใน `helpers.ts` ฟังก์ชัน `delay`) ทำให้ผลของ TC-G5-4..6 วัดกติกา G5 จริง ไม่ใช่ปัญหา IP · แผนควรเพิ่มขั้นนี้ใน `DELAY(ms)`",
+    "**แผนขาดขั้น · `SEED` เกิน 200 รายการปกติ (TC-RES-2):** รอบลองแรก `SEED(staff1: 300 ไฟล์ · 10 ชุด)` ส่งติดกันแล้วชุดที่ 7 ได้ `429` เพราะ G6 (P + n > 200) ซึ่งเว็บทำถูก · จัดเป็นสคริปต์ผิดในรอบลองและแก้แล้ว: ก่อนส่งชุดที่ทำให้ยอดเกิน 200 สคริปต์รอจน `telemetry-pending` + 30 ≤ 200 (อ่านจาก `/telemetry` ด้วย `admin1`) ทุกชุดยังต้องได้ `201` เหมือนเดิม · แผนควรระบุการรอนี้",
+    "**ส่วนที่สคริปต์ทำเพิ่มจากแผน (ไม่กระทบ assertion):** TC-FO-1 หลัง `docker compose start mock-ai-1` สั่ง `restart nginx` ด้วย (เหตุผลเดียวกับข้อ DELAY) · TC-LB-1 ตรวจเสริมนอกเบราว์เซอร์โดยอ่าน `hw/app/logs/nginx_access.log` ตามที่แผนเขียน (กรองเฉพาะบรรทัด `/v1/detect` ตั้งแต่เริ่มข้อ) · ไฟล์ภาพทั่วไปใช้ไบต์ JPEG 640 × 360 ไฟล์เดียวกันภายใต้ชื่อไฟล์ตามแผน (mock อ่านเฉพาะชื่อไฟล์ · TEST-DATA หัวข้อ 1) ส่วนไฟล์ G2 ใช้ไฟล์ขนาดตรงไบต์ที่ `make_fixtures.py` สร้าง",
+    "**TC-G5-5 (60,000 ms ตรงตัว):** ผ่านทั้ง 2 รอบ (`OK` `data-original-status=OK` `data-attempts=1`) · แผนหัวข้อ 1.1 ระบุเองว่าเส้นระดับมิลลิวินาทีแข่งกันระหว่าง timeout ของ Dispatcher กับ NGINX ผลนี้จึงยืนยันได้แค่ว่าเว็บไม่ตัดที่ 60 วินาทีพอดีใน 2 รอบนี้",
+    "**TC-ART-1:** ยังไม่รัน · รอระยะ M (ยังไม่มี `hw/results/train/`) · ทดสอบถูกเขียนให้อ่านไฟล์ทั้ง 3 และตรวจ sha256 กับ `evidence/live/heartbeat.jsonl` เมื่อไฟล์มีแล้ว · ชื่อ key ใน JSON (`seed` · `epochs` · `train_minutes` · `conf_threshold` · `selected_checkpoint` · `train`/`val`) เป็นค่าที่เดาไว้ ต้องตรวจกับไฟล์จริงหลังระยะ M · ไม่นับเป็นผ่านหรือไม่ผ่าน และยังไม่มี GIF",
+    "**GIF:** เริ่มที่เฟรมแรกที่ไม่ใช่หน้าว่าง (ขั้นเตรียมข้อมูลผ่าน API ไม่อยู่ใน GIF) และจบ 1.5 วินาทีหลังป้าย `rec-end` · Chromium ไม่ส่งเฟรมระหว่างที่หน้าว่างรอเตรียมข้อมูล และบางข้อที่เปลี่ยนหน้าเร็วมากเห็นเฉพาะหน้าสุดท้าย (เช่น TC-G10-1 เห็นเฉพาะ `/report` ที่เป็นผลของข้อ) · ไม่มี GIF ใดต้องเร่งความเร็วหรือตัดทิ้ง"
+  ]
+}
