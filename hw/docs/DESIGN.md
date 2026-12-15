@@ -11,7 +11,7 @@
 
 ระบบมี 2 ฝั่งที่คุยกันด้วย HTTP โดยตรง **ไม่มี message broker**
 1. **เครื่องเรา** (`hw/app/docker-compose.yml`): เว็บ Next.js พอร์ต `3430` (รวม Dispatcher ไว้ใน process เดียวกัน) · PostgreSQL 16 (ข้อมูลหลัก + Outbox) · ชุดโหมดจำลอง `nginx` + `mock-ai-0` + `mock-ai-1`
-2. **เครื่องที่เช่า 1 โหนด × 2 GPU** (โหมด `AI_MODE=gpu`): NGINX 1.27 พอร์ต `8080` (พอร์ตเดียวที่เปิดออกอินเทอร์เน็ต) `least_conn` + Passive Failover ไปยัง FastAPI micro-batching 8 process (`8101–8104` บน GPU 0 · `8201–8204` บน GPU 1)
+2. **เครื่องที่เช่า 1 โหนด × 2 GPU** (โหมด `AI_MODE=gpu`): NGINX ≥ 1.18 พอร์ต `8080` (พอร์ตเดียวที่เปิดออกอินเทอร์เน็ต) `least_conn` + Passive Failover ไปยัง FastAPI micro-batching 8 process (`8101–8104` บน GPU 0 · `8201–8204` บน GPU 1)
 
 ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ flowchart LR
     end
 
     subgraph GPU["Rented node 2 GPU - label STUDENT_TAG"]
-        NGX["NGINX 1.27 :8080<br/>least_conn + failover"]
+        NGX["NGINX ≥ 1.18 :8080<br/>least_conn + failover"]
         G0["GPU 0 FastAPI micro-batch<br/>:8101 - :8104"]
         G1["GPU 1 FastAPI micro-batch<br/>:8201 - :8204"]
         NGX -->|"CUDA_VISIBLE_DEVICES=0"| G0
@@ -256,7 +256,7 @@ export function evaluateStatus({ cola, fanta, sprite }: Counts): Status {
 
 - **Headers:** `Authorization: Bearer <AI_API_KEY>` (NGINX ตอบ `401` เมื่อไม่มีหรือไม่ตรง และไม่ส่งต่อ · upstream ตรวจซ้ำ) · `Content-Type: multipart/form-data` · `X-Attempt: 1|2|3` (ให้ mock ทำ `fail2` ได้ตรงแม้ NGINX สลับ container)
 - **Body:** field `file` = ไบต์ของภาพ JPG/PNG พร้อมชื่อไฟล์เดิม (เช่น `a9_f7_s5.jpg`) · ภาพ 1920 × 1080 **ไม่ย่อก่อนส่ง** · ฝั่ง AI ย่อเป็น `imgsz` เอง
-- **Timeout:** Dispatcher 60,000 ms (นับถึงได้คำตอบครบ) · NGINX `proxy_connect_timeout 2s; proxy_read_timeout 60s; client_max_body_size 6m;`
+- **Timeout:** Dispatcher 60,000 ms (นับถึงได้คำตอบครบ) · NGINX `proxy_connect_timeout 2s; proxy_read_timeout 60s; client_max_body_size 32m;`
 
 ### 5.3 Response · `200 OK`
 
