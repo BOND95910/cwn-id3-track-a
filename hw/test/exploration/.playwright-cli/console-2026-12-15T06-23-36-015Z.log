@@ -1,0 +1,1 @@
+[    2805ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://127.0.0.1:3430/api/items/35208ef6-b879-4fbf-a594-93fde1873a6d/override:0

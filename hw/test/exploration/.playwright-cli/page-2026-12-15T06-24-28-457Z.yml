@@ -1,0 +1,56 @@
+- generic [active] [ref=f8e1]:
+  - banner [ref=f8e2]:
+    - generic [ref=f8e3]:
+      - link "CoolerCheck" [ref=f8e4] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f8e5]:
+        - link "ผล" [ref=f8e6] [cursor=pointer]:
+          - /url: /results
+        - link "รายงานรายวัน" [ref=f8e7] [cursor=pointer]:
+          - /url: /report
+      - generic [ref=f8e8]:
+        - generic [ref=f8e9]: reviewer1 · ผู้ตรวจทาน · ทุกหน่วยงาน
+        - button "ออกจากระบบ" [ref=f8e10] [cursor=pointer]
+  - main [ref=f8e11]:
+    - generic [ref=f8e12]:
+      - generic [ref=f8e13]:
+        - heading "รายงานรายวัน" [level=1] [ref=f8e14]
+        - generic [ref=f8e15]:
+          - generic [ref=f8e16]:
+            - generic [ref=f8e17]: วันที่
+            - textbox "วันที่" [ref=f8e18]: 2026-12-15
+          - link "ส่งออก CSV" [ref=f8e19] [cursor=pointer]:
+            - /url: /api/report/csv?date=2026-12-15
+      - paragraph [ref=f8e20]: อัตรา OK = OK ÷ (OK + WARN + ALERT) ไม่นับ INVALID และ ERROR · แถวสีแดงเมื่ออัตราต่ำกว่า 60.0% · NA เมื่อไม่มีรายการที่นับได้
+      - table [ref=f8e22]:
+        - rowgroup [ref=f8e23]:
+          - row [ref=f8e24]:
+            - columnheader "หน่วยงาน" [ref=f8e25]
+            - columnheader "รวม" [ref=f8e26]
+            - columnheader "OK" [ref=f8e27]
+            - columnheader "WARN" [ref=f8e28]
+            - columnheader "ALERT" [ref=f8e29]
+            - columnheader "INVALID" [ref=f8e30]
+            - columnheader "ERROR" [ref=f8e31]
+            - columnheader "อัตรา OK (%)" [ref=f8e32]
+        - rowgroup [ref=f8e33]:
+          - row [ref=f8e34]:
+            - cell "U1 เขตขายเหนือ" [ref=f8e35]
+            - cell "44" [ref=f8e36]
+            - cell "37" [ref=f8e37]
+            - cell "2" [ref=f8e38]
+            - cell "3" [ref=f8e39]
+            - cell "2" [ref=f8e40]
+            - cell "0" [ref=f8e41]
+            - cell "88.1" [ref=f8e42]
+          - row [ref=f8e43]:
+            - cell "U2 เขตขายใต้" [ref=f8e44]
+            - cell "6" [ref=f8e45]
+            - cell "3" [ref=f8e46]
+            - cell "0" [ref=f8e47]
+            - cell "3" [ref=f8e48]
+            - cell "0" [ref=f8e49]
+            - cell "0" [ref=f8e50]
+            - cell "50.0 ▼" [ref=f8e51]
+  - contentinfo [ref=f8e52]: STUDENT_TAG=hw-3a-omhr9x · AI_MODE=mock · commit=9ee133d · server UTC 2026-12-15T06:24:28.395Z
+  - alert [ref=f8e53]

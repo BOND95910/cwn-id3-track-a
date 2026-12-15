@@ -51,6 +51,7 @@ services:
       TZ: Asia/Bangkok
     volumes:
       - uploads:/data/uploads
+      - ../../.git:/app/.git:ro   # build-stamp reads the short commit from the cloned repo
     depends_on:
       db:
         condition: service_healthy

@@ -1,0 +1,28 @@
+- generic [active] [ref=f5e1]:
+  - banner [ref=f5e2]:
+    - generic [ref=f5e3]:
+      - link "CoolerCheck" [ref=f5e4] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f5e5]:
+        - link "ส่งงาน" [ref=f5e6] [cursor=pointer]:
+          - /url: /submit
+        - link "ผล" [ref=f5e7] [cursor=pointer]:
+          - /url: /results
+      - generic [ref=f5e8]:
+        - generic [ref=f5e9]: staff1 · ผู้ส่งงาน · U1
+        - button "ออกจากระบบ" [ref=f5e10] [cursor=pointer]
+  - main [ref=f5e11]:
+    - generic [ref=f5e12]:
+      - heading "ส่งภาพตู้แช่" [level=1] [ref=f5e13]
+      - paragraph [ref=f5e14]: หน่วยงาน U1
+      - generic [ref=f5e16]:
+        - generic [ref=f5e17]:
+          - text: ภาพตู้แช่ (JPG/PNG)
+          - button "ภาพตู้แช่ (JPG/PNG) ชุดปกติ 1–30 ภาพ · ชุดด่วนไม่เกิน 5 ภาพ · ไฟล์ละไม่เกิน 5,242,880 ไบต์ · ผิดข้อใดข้อหนึ่งจะไม่บันทึกทั้งชุด" [ref=f5e18]
+          - generic [ref=f5e19]: ชุดปกติ 1–30 ภาพ · ชุดด่วนไม่เกิน 5 ภาพ · ไฟล์ละไม่เกิน 5,242,880 ไบต์ · ผิดข้อใดข้อหนึ่งจะไม่บันทึกทั้งชุด
+        - generic [ref=f5e20]:
+          - checkbox "ชุดด่วน (urgent)" [ref=f5e21]
+          - text: ชุดด่วน (urgent)
+        - button "ส่งงาน" [ref=f5e22] [cursor=pointer]
+  - contentinfo [ref=f5e23]: STUDENT_TAG=hw-3a-omhr9x · AI_MODE=mock · commit=9ee133d · server UTC 2026-12-15T06:24:50.218Z
+  - alert [ref=f5e24]

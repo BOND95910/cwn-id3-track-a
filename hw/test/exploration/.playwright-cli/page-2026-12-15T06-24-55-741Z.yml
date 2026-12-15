@@ -1,0 +1,150 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - generic [ref=f2e3]:
+      - link "CoolerCheck" [ref=f2e4] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f2e5]:
+        - link "ส่งงาน" [ref=f2e6] [cursor=pointer]:
+          - /url: /submit
+        - link "ผล" [ref=f2e7] [cursor=pointer]:
+          - /url: /results
+      - generic [ref=f2e8]:
+        - generic [ref=f2e9]: staff2 · ผู้ส่งงาน · U2
+        - button "ออกจากระบบ" [ref=f2e10] [cursor=pointer]
+  - main [ref=f2e11]:
+    - generic [ref=f2e12]:
+      - generic [ref=f2e13]:
+        - generic [ref=f2e14]:
+          - heading "ผลการตรวจตู้แช่" [level=1] [ref=f2e15]
+          - paragraph [ref=f2e16]: เฉพาะหน่วยงาน U2
+        - navigation [ref=f2e17]:
+          - link "ทั้งหมด" [ref=f2e18] [cursor=pointer]:
+            - /url: /results
+          - link "QUEUED" [ref=f2e19] [cursor=pointer]:
+            - /url: /results?status=QUEUED
+          - link "PROCESSING" [ref=f2e20] [cursor=pointer]:
+            - /url: /results?status=PROCESSING
+          - link "OK" [ref=f2e21] [cursor=pointer]:
+            - /url: /results?status=OK
+          - link "WARN" [ref=f2e22] [cursor=pointer]:
+            - /url: /results?status=WARN
+          - link "ALERT" [ref=f2e23] [cursor=pointer]:
+            - /url: /results?status=ALERT
+          - link "INVALID" [ref=f2e24] [cursor=pointer]:
+            - /url: /results?status=INVALID
+          - link "ERROR" [ref=f2e25] [cursor=pointer]:
+            - /url: /results?status=ERROR
+      - paragraph [ref=f2e26]:
+        - text: ทั้งหมด
+        - strong [ref=f2e27]: "6"
+        - text: รายการ (ใหม่อยู่บน · ไม่แบ่งหน้า)
+      - table [ref=f2e29]:
+        - rowgroup [ref=f2e30]:
+          - row [ref=f2e31]:
+            - columnheader "ไฟล์" [ref=f2e32]
+            - columnheader "หน่วยงาน" [ref=f2e33]
+            - columnheader "ด่วน" [ref=f2e34]
+            - columnheader "สถานะ" [ref=f2e35]
+            - columnheader "สถานะเดิม (AI)" [ref=f2e36]
+            - columnheader "cola" [ref=f2e37]
+            - columnheader "fanta" [ref=f2e38]
+            - columnheader "sprite" [ref=f2e39]
+            - columnheader "รวม" [ref=f2e40]
+            - columnheader "seq" [ref=f2e41]
+            - columnheader "ครั้ง" [ref=f2e42]
+            - columnheader "upstream" [ref=f2e43]
+            - columnheader "request id" [ref=f2e44]
+            - columnheader "ส่งเมื่อ" [ref=f2e45]
+        - rowgroup [ref=f2e46]:
+          - row [ref=f2e47]:
+            - cell "a3_f3_s3_u2al2.jpg" [ref=f2e48]
+            - cell "U2" [ref=f2e49]
+            - cell [ref=f2e50]
+            - cell "ALERT" [ref=f2e51]
+            - cell "ALERT" [ref=f2e52]
+            - cell "3" [ref=f2e53]
+            - cell "3" [ref=f2e54]
+            - cell "3" [ref=f2e55]
+            - cell "9" [ref=f2e56]
+            - cell "50" [ref=f2e57]
+            - cell "1" [ref=f2e58]
+            - cell "172.25.0.4:8201" [ref=f2e59]
+            - cell "2ce56bba2d3963cef7182708dcbf54a6" [ref=f2e60]
+            - cell "2026-12-15 13:24:23" [ref=f2e61]
+          - row [ref=f2e62]:
+            - cell "a3_f3_s3_u2al1.jpg" [ref=f2e63]
+            - cell "U2" [ref=f2e64]
+            - cell [ref=f2e65]
+            - cell "ALERT" [ref=f2e66]
+            - cell "ALERT" [ref=f2e67]
+            - cell "3" [ref=f2e68]
+            - cell "3" [ref=f2e69]
+            - cell "3" [ref=f2e70]
+            - cell "9" [ref=f2e71]
+            - cell "49" [ref=f2e72]
+            - cell "1" [ref=f2e73]
+            - cell "172.25.0.3:8101" [ref=f2e74]
+            - cell "51c99aff3cb8ff6fb78f048ce3e294d5" [ref=f2e75]
+            - cell "2026-12-15 13:24:15" [ref=f2e76]
+          - row [ref=f2e77]:
+            - cell "a3_f3_s3_u2al0.jpg" [ref=f2e78]
+            - cell "U2" [ref=f2e79]
+            - cell [ref=f2e80]
+            - cell "ALERT" [ref=f2e81]
+            - cell "ALERT" [ref=f2e82]
+            - cell "3" [ref=f2e83]
+            - cell "3" [ref=f2e84]
+            - cell "3" [ref=f2e85]
+            - cell "9" [ref=f2e86]
+            - cell "48" [ref=f2e87]
+            - cell "1" [ref=f2e88]
+            - cell "172.25.0.4:8201" [ref=f2e89]
+            - cell "1cad226c689965a6c82ba370ff7194bb" [ref=f2e90]
+            - cell "2026-12-15 13:24:15" [ref=f2e91]
+          - row [ref=f2e92]:
+            - cell "a8_f6_s6_u2ok2.jpg" [ref=f2e93]
+            - cell "U2" [ref=f2e94]
+            - cell [ref=f2e95]
+            - cell "OK" [ref=f2e96]
+            - cell "OK" [ref=f2e97]
+            - cell "8" [ref=f2e98]
+            - cell "6" [ref=f2e99]
+            - cell "6" [ref=f2e100]
+            - cell "20" [ref=f2e101]
+            - cell "47" [ref=f2e102]
+            - cell "1" [ref=f2e103]
+            - cell "172.25.0.3:8101" [ref=f2e104]
+            - cell "0b9101d768bb4362715a0def180a508c" [ref=f2e105]
+            - cell "2026-12-15 13:24:15" [ref=f2e106]
+          - row [ref=f2e107]:
+            - cell "a8_f6_s6_u2ok1.jpg" [ref=f2e108]
+            - cell "U2" [ref=f2e109]
+            - cell [ref=f2e110]
+            - cell "OK" [ref=f2e111]
+            - cell "OK" [ref=f2e112]
+            - cell "8" [ref=f2e113]
+            - cell "6" [ref=f2e114]
+            - cell "6" [ref=f2e115]
+            - cell "20" [ref=f2e116]
+            - cell "46" [ref=f2e117]
+            - cell "1" [ref=f2e118]
+            - cell "172.25.0.4:8201" [ref=f2e119]
+            - cell "6146f544d68af032bdef6795d5b6a68c" [ref=f2e120]
+            - cell "2026-12-15 13:24:15" [ref=f2e121]
+          - row [ref=f2e122]:
+            - cell "a8_f6_s6_u2ok0.jpg" [ref=f2e123]
+            - cell "U2" [ref=f2e124]
+            - cell [ref=f2e125]
+            - cell "OK" [ref=f2e126]
+            - cell "OK" [ref=f2e127]
+            - cell "8" [ref=f2e128]
+            - cell "6" [ref=f2e129]
+            - cell "6" [ref=f2e130]
+            - cell "20" [ref=f2e131]
+            - cell "45" [ref=f2e132]
+            - cell "1" [ref=f2e133]
+            - cell "172.25.0.3:8101" [ref=f2e134]
+            - cell "d8595097b5f0fc20598b75fa761b9cfb" [ref=f2e135]
+            - cell "2026-12-15 13:24:15" [ref=f2e136]
+  - contentinfo [ref=f2e137]: STUDENT_TAG=hw-3a-omhr9x · AI_MODE=mock · commit=9ee133d · server UTC 2026-12-15T06:24:55.660Z
+  - alert [ref=f2e138]

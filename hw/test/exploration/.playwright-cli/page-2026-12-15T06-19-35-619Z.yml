@@ -1,0 +1,21 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "CoolerCheck" [ref=e4] [cursor=pointer]:
+        - /url: /
+      - link "เข้าสู่ระบบ" [ref=e6] [cursor=pointer]:
+        - /url: /login
+  - main [ref=e7]:
+    - generic [ref=e8]:
+      - heading "เข้าสู่ระบบ CoolerCheck" [level=1] [ref=e9]
+      - paragraph [ref=e10]: ตรวจตู้แช่น้ำอัดลมด้วย AI
+      - generic [ref=e11]:
+        - generic [ref=e12]:
+          - text: ชื่อผู้ใช้
+          - textbox "ชื่อผู้ใช้" [ref=e13]
+        - generic [ref=e14]:
+          - text: รหัสผ่าน
+          - textbox "รหัสผ่าน" [ref=e15]
+        - button "เข้าสู่ระบบ" [ref=e16] [cursor=pointer]
+  - contentinfo [ref=e17]: STUDENT_TAG=hw-3a-omhr9x · AI_MODE=mock · commit=nogit · server UTC 2026-12-15T06:19:35.246Z
+  - alert [ref=e18]

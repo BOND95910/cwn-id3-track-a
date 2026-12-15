@@ -1,0 +1,53 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - link "CoolerCheck" [ref=f3e4] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f3e5]:
+        - link "สถานะระบบ" [ref=f3e6] [cursor=pointer]:
+          - /url: /telemetry
+      - generic [ref=f3e7]:
+        - generic [ref=f3e8]: admin1 · ผู้ดูแลระบบ · ทุกหน่วยงาน
+        - button "ออกจากระบบ" [ref=f3e9] [cursor=pointer]
+  - main [ref=f3e10]:
+    - generic [ref=f3e11]:
+      - heading "สถานะระบบ" [level=1] [ref=f3e12]
+      - paragraph [ref=f3e13]: AI_MODE=mock · upstream เป็น down เมื่อคำขอล่าสุดล้มเหลว หรือเงียบเกิน 30 วินาทีขณะที่ upstream อื่นยังตอบ
+      - generic [ref=f3e14]:
+        - generic [ref=f3e15]:
+          - generic [ref=f3e16]:
+            - generic [ref=f3e17]: งานปกติค้างคิว (QUEUED + PROCESSING)
+            - generic [ref=f3e18]: "0"
+          - generic [ref=f3e19]:
+            - generic [ref=f3e20]: งานด่วนค้างคิว
+            - generic [ref=f3e21]: "0"
+          - generic [ref=f3e22]:
+            - generic [ref=f3e23]: Dispatcher
+            - generic [ref=f3e24]: ทำงาน
+            - generic [ref=f3e25]: เวลาเซิร์ฟเวอร์ 2026-12-15T06:28:19.245Z
+        - table [ref=f3e27]:
+          - rowgroup [ref=f3e28]:
+            - row [ref=f3e29]:
+              - columnheader "upstream" [ref=f3e30]
+              - columnheader "สถานะ" [ref=f3e31]
+              - columnheader "จำนวนคำตอบ" [ref=f3e32]
+              - columnheader "ตอบล่าสุด" [ref=f3e33]
+              - columnheader "สำเร็จล่าสุด" [ref=f3e34]
+              - columnheader "ล้มเหลวล่าสุด" [ref=f3e35]
+          - rowgroup [ref=f3e36]:
+            - row [ref=f3e37]:
+              - cell "172.25.0.3:8101" [ref=f3e38]
+              - cell "up" [ref=f3e39]
+              - cell "16" [ref=f3e40]
+              - cell "13:28:11" [ref=f3e41]
+              - cell "13:28:11" [ref=f3e42]
+              - cell "–" [ref=f3e43]
+            - row [ref=f3e44]:
+              - cell "172.25.0.4:8201" [ref=f3e45]
+              - cell "down" [ref=f3e46]
+              - cell "4" [ref=f3e47]
+              - cell "13:27:43" [ref=f3e48]
+              - cell "13:27:43" [ref=f3e49]
+              - cell "13:28:11" [ref=f3e50]
+  - contentinfo [ref=f3e51]: STUDENT_TAG=hw-3a-omhr9x · AI_MODE=mock · commit=9ee133d · server UTC 2026-12-15T06:28:19.235Z
+  - alert [ref=f3e52]
