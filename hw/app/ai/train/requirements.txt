@@ -1,0 +1,7 @@
+# ai/train · training + validation on the rented GPU (python 3.10+)
+# if `import cv2` fails: apt-get install -y libgl1 libglib2.0-0
+ultralytics>=8.3,<9
+roboflow>=1.1
+pyyaml>=6
+pillow>=10
+matplotlib>=3.7

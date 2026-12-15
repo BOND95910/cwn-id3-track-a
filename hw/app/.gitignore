@@ -1,0 +1,9 @@
+# never commit secrets / runtime output
+.env
+logs/*.log
+web/node_modules/
+web/.next/
+web/tsconfig.tsbuildinfo
+ai/serve/secrets/ai_auth.conf
+ai/serve/.run/
+__pycache__/

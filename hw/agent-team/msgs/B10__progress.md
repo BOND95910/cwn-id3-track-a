@@ -1,0 +1,2 @@
+- 2026-12-15T05:29:14Z B10: อ่านเอกสารครบ เริ่มเขียน ai/serve/server.py · nginx*.conf · start.sh
+- 2026-12-15T05:33:56Z B10: เสร็จ · ทดสอบ e2e ด้วยโมเดลจำลอง + nginx:1.27 ผ่าน (401, สัญญา raw/answer, micro-batch, failover 0 error, log hw)
