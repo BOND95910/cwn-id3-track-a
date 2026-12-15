@@ -14,12 +14,13 @@
 # Env: VAST_STATE (C:/src/cwn-secrets/vast-state.json · must be outside every git repository · never commit it)
 #      DASH_URL (http://127.0.0.1:8765/ through the SSH tunnel) · INTERVAL (20) · MAX_FRAMES (180)
 #      SSH_TARGET (root@host · empty = no copy) · SSH_PORT (22) · NONCE (omhr9xwcstrx)
+#      VAST_REMOTE (~/hw/dashboard/vast.jpg · where dashboard/server.py reads VAST_IMAGE on the rented machine)
 #      VAST_INSTANCES_URL · VAST_BILLING_URL · BLUR_SELECTORS (extra CSS selectors, comma separated)
 #      BACKCHECK_BILLING_S (25) · BACKCHECK_INSTANCES_S (15)
 set -u
 VAST_STATE="${VAST_STATE:-C:/src/cwn-secrets/vast-state.json}"
 DASH_URL="${DASH_URL:-http://127.0.0.1:8765/}"; IV="${INTERVAL:-20}"; MAX="${MAX_FRAMES:-180}"
-NONCE="${NONCE:-omhr9xwcstrx}"; SSH_PORT="${SSH_PORT:-22}"
+NONCE="${NONCE:-omhr9xwcstrx}"; SSH_PORT="${SSH_PORT:-22}"; VAST_REMOTE="${VAST_REMOTE:-~/hw/dashboard/vast.jpg}"
 INST_URL="${VAST_INSTANCES_URL:-https://cloud.vast.ai/instances/}"
 BILL_URL="${VAST_BILLING_URL:-https://cloud.vast.ai/billing/}"
 PW=(playwright-cli)
@@ -99,14 +100,15 @@ probe)
   [ $rc = 0 ] && echo "check the blur by eye: $PWD/probe-instances.png $PWD/probe-billing.png" || die "probe failed" ;;
 run)
   P="${2:-train}"; D="${3:-frames}"; mkdir -p "$D"
-  need_state; state_outside_git; vast_open vastrun
+  need_state; state_outside_git
+  trap '"${PW[@]}" -s=vastrun close >/dev/null 2>&1; "${PW[@]}" -s=dashrun close >/dev/null 2>&1' EXIT
+  vast_open vastrun
   "${PW[@]}" -s=dashrun open >/dev/null && "${PW[@]}" -s=dashrun resize 1280 720 >/dev/null || die "cannot open dashboard session"
-  trap '"${PW[@]}" -s=vastrun close >/dev/null; "${PW[@]}" -s=dashrun close >/dev/null' EXIT
   tmp="$(mktemp -d)"; n=$(ls "$D"/${P}_*.jpg 2>/dev/null | wc -l)
   while [ "$n" -lt "$MAX" ]; do
     t0=$(date +%s)
     if vast_shot vastrun "$INST_URL" "$tmp/vast.png" && to_jpg "$tmp/vast.png" "$tmp/vast.jpg"; then
-      copy_up "$tmp/vast.jpg" "~/hw/dashboard/vast.jpg"
+      copy_up "$tmp/vast.jpg" "$VAST_REMOTE"
     else echo "vast capture failed (dashboard keeps the previous vast.jpg)" >&2; fi
     out="$(printf '%s/%s_%04d.jpg' "$D" "$P" $((n+1)))"
     if "${PW[@]}" -s=dashrun goto "$DASH_URL" >/dev/null && sleep 1.5 \
@@ -114,7 +116,7 @@ run)
       n=$((n+1)); copy_up "$out" "~/evidence/evidence/live/timelapse/frames/"
       echo "$(date -u +%H:%M:%S) frame $out $(stat -c %s "$out") B"
     else echo "dashboard capture failed" >&2; fi
-    s=$(( IV - ($(date +%s) - t0) )); [ $s -gt 0 ] && sleep $s
+    s=$(( IV - ($(date +%s) - t0) )); [ $s -le 0 ] || sleep $s
   done ;;
 video)
   P="${2:-train}"; D="${3:-frames}"
@@ -134,5 +136,5 @@ backcheck)
   ffmpeg -y -loglevel error -i "$tmp/back.webm" -t 60 -vf "scale=1280:720" -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p "$OUT" \
     || die "ffmpeg failed"
   echo "$OUT $(stat -c %s "$OUT") B · $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT") s" ;;
-*) sed -n '2,19p' "$0"; exit 2 ;;
+*) sed -n '2,20p' "$0"; exit 2 ;;
 esac
