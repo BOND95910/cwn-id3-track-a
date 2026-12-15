@@ -168,8 +168,8 @@ function renderChart(s){
  const lt=tr.length?tr[tr.length-1][1].toFixed(3):'-',lv=vl.length?vl[vl.length-1][1].toFixed(3):'-',lm=vm.length?vm[vm.length-1][1].toFixed(3):'-';
  g+=`<text x="50" y="16" fill="#e6edf3" font-size="12">train ${lt} · val ${lv} · mAP50 ${lm} · epoch ${s.val.length?s.val[s.val.length-1].epoch:'-'}</text>`;
  $('chart').innerHTML=g+line(tr,xs,ys,'#f0883e')+line(vl,xs,ys,'#58a6ff')+line(vm,xs,ys,'#3fb950')}
-function evBlock(name,e,total){const ups=Object.entries(e.upstreams).map(([k,v])=>`<div class="row"><span>${k}</span><span>${v}</span></div>`).join('')||'<div class="row"><span>-</span></div>';
- return `<div style="margin-bottom:12px"><div class="row"><b>${name}</b><span>${e.done} / ${total} · errors ${e.errors}</span></div><div class="bar"><i style="width:${pct(e.done,total)}%;background:#d29922"></i></div>${ups}</div>`}
+function evBlock(name,e,total){const ups=Object.entries(e.upstreams).sort().map(([k,v])=>`<div class="row"><span>${k}</span><span>${v}</span></div>`).join('')||'<div class="row"><span>-</span></div>';
+ return `<div style="margin-bottom:12px"><div class="row"><b>${name}</b><span>${e.done} / ${total} · errors ${e.errors}</span></div><div class="bar"><i style="width:${pct(e.done,total)}%;background:#d29922"></i></div><div style="display:grid;grid-template-columns:1fr 1fr;column-gap:28px">${ups}</div></div>`}
 function renderEv(s){$('ev').innerHTML=evBlock('baseline_predictions.jsonl',s.eval.baseline,s.eval.total)+evBlock('predictions.jsonl',s.eval.trained,s.eval.total)+(s.phase!=='eval'?'<div style="color:#8b949e">phase ≠ eval (idle)</div>':'')}
 function renderVast(s){const b=$('vastbody');if(!s.vast){b.innerHTML='<div class="ph">ยังไม่มีภาพ Vast.ai (no vast.jpg)</div>';return}
  const i=b.querySelector('img');if(!i)b.innerHTML='<img>';b.querySelector('img').src='/vast.jpg?t='+Math.floor(Date.now()/5000)}
