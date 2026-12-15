@@ -2,7 +2,7 @@
 
 **ระบบ:** CoolerCheck — นับขวด `cola` · `fanta` · `sprite` จากภาพกล้องในตู้แช่ 1920 × 1080  
 **แทร็ก:** A · YOLO11s Fine-tune · FastAPI Micro-batching · NGINX `least_conn` + Passive Failover  
-**เลขผู้สอบ:** `<เลขผู้สอบ>` · **Nonce:** `<NONCE>` · **SEED:** `<SEED>` · **ป้ายเครื่อง (`STUDENT_TAG`):** `<STUDENT_TAG>`  
+**เลขผู้สอบ:** `3` · **Nonce:** `omhr9xwcstrx` · **SEED:** `4201905768` · **ป้ายเครื่อง (`STUDENT_TAG`):** `hw-3a-omhr9x`  
 **อ้างอิง:** [REQUIREMENTS.md](REQUIREMENTS.md) · [USER-STORIES.md](USER-STORIES.md) · ไฟล์โจทย์ `problems/10_coolercheck.md` · โจทย์กลาง `README.md`
 
 ---
@@ -290,7 +290,7 @@ export function evaluateStatus({ cola, fanta, sprite }: Counts): Status {
 ### 5.4 NGINX (แบบที่ 3) และรูปแบบล็อก
 
 ```nginx
-log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|<STUDENT_TAG>';
+log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-3a-omhr9x';
 access_log /root/hw/results/serving/nginx_access.log hw;
 error_log  /root/hw/results/serving/nginx_error.log warn;
 
@@ -374,7 +374,7 @@ docker compose up -d --build
 ```
 
 - หลังคำสั่งที่ 3 จบ `GET http://127.0.0.1:3430/api/health` ตอบ `200` พร้อม `{"status":"ok"}` ภายใน **600 วินาที** โดยไม่ต้องแก้ไฟล์ใด (migrate + seed อัตโนมัติตอน `web` เริ่ม)
-- ค่าใน `.env.example` (โหมดจำลอง): `AI_MODE=mock` · `AI_BASE_URL=http://nginx:8080` · `AI_API_KEY=hw-mock-api-key` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=<STUDENT_TAG>` · `VAST_INSTANCE_ID=` (ว่างในโหมดจำลอง)
+- ค่าใน `.env.example` (โหมดจำลอง): `AI_MODE=mock` · `AI_BASE_URL=http://nginx:8080` · `AI_API_KEY=hw-mock-api-key` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-3a-omhr9x` · `VAST_INSTANCE_ID=` (ว่างในโหมดจำลอง)
 - service ใน `docker-compose.yml`: `web` · `db` · `nginx` · `mock-ai-0` · `mock-ai-1` (Dispatcher รันใน process ของ `web` ไม่เพิ่ม service)
 - NGINX โหมดจำลองใช้ `least_conn` + Failover (`max_fails=1 fail_timeout=10s` · `proxy_next_upstream error timeout non_idempotent`) และรูปแบบล็อก `hw` เขียนที่ `hw/app/logs/nginx_access.log` (mount ออกนอก container)
 - ชุด 30 รายการได้สถานะสุดท้ายครบภายใน **60 วินาที**
@@ -452,7 +452,7 @@ docker compose up -d --build
 ```text
 hw/app/
 ├── docker-compose.yml     # web :3430 · db · nginx :8080 · mock-ai-0 · mock-ai-1
-├── .env.example           # AI_MODE=mock · STUDENT_TAG=<STUDENT_TAG> · TEST_KEY=hw-test-key
+├── .env.example           # AI_MODE=mock · STUDENT_TAG=hw-3a-omhr9x · TEST_KEY=hw-test-key
 ├── logs/                  # nginx_access.log · nginx_error.log (โหมดจำลอง)
 ├── nginx/nginx.conf       # least_conn + failover + log_format hw
 ├── mock-ai/               # mock server a<cola>_f<fanta>_s<sprite> · poison · fail2

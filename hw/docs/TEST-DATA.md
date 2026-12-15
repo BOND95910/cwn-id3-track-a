@@ -1,6 +1,6 @@
 # Test Data Specification · CoolerCheck (ข้อ 10 · แทร็ก A)
 
-**ระบบ:** CoolerCheck (ป้ายเครื่อง `<STUDENT_TAG>`)  
+**ระบบ:** CoolerCheck (ป้ายเครื่อง `hw-3a-omhr9x`)  
 **วัตถุประสงค์:** ข้อมูลทดสอบที่รู้ผลล่วงหน้า (deterministic) ครบทุกค่าขอบของ **R1–R4** · **G7** · รูปแบบจำลอง และกติกากลาง **G1–G12** สำหรับโหมด `AI_MODE=mock` และรอบ `BUG_MODE=1`
 
 ---

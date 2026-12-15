@@ -2,7 +2,7 @@
 
 **ระบบ:** CoolerCheck — นับขวด `cola` · `fanta` · `sprite` จากภาพกล้องในตู้แช่ แล้วบอกว่าตู้ไหนต้องเติม  
 **แทร็ก:** A (YOLO11s Fine-tune · FastAPI Micro-batching · NGINX `least_conn`)  
-**เลขผู้สอบ:** `<เลขผู้สอบ>` · **Nonce:** `<NONCE>` · **SEED:** `<SEED>` · **ป้ายเครื่อง (`tag`):** `<STUDENT_TAG>`  
+**เลขผู้สอบ:** `3` · **Nonce:** `omhr9xwcstrx` · **SEED:** `4201905768` · **ป้ายเครื่อง (`tag`):** `hw-3a-omhr9x`  
 **อ้างอิง:** [USER-STORIES.md](USER-STORIES.md) · ไฟล์โจทย์ `problems/10_coolercheck.md` · โจทย์กลาง `README.md`
 
 ---
@@ -75,7 +75,7 @@
 | **NFR-03** | ความพร้อมใช้งานและ Failover | แบบที่ 3 หยุด process กลุ่ม GPU 1 (พอร์ต `82xx`) ที่วินาทีที่ 30 (±2) ของการทดสอบ 90 วินาที → **error ของช่วง [40, 90) = 0** · NGINX `proxy_next_upstream error timeout non_idempotent` · โหมดจำลอง `docker compose stop mock-ai-1` + รอ 10 วินาที → ส่ง 20 รายการได้สถานะที่ไม่ใช่ `ERROR` ครบ 20 |
 | **NFR-04** | เวลาเปิดระบบและความเร็วโหมดจำลอง | `cd hw/app && cp .env.example .env && docker compose up -d --build` แล้ว `GET http://127.0.0.1:3430/api/health` ตอบ `200 {"status":"ok"}` ภายใน **600 วินาที** · ชุด 30 รายการได้สถานะสุดท้ายครบภายใน **60 วินาที** (`MOCK_DELAY_MS=200`) |
 | **NFR-05** | ความปลอดภัย | ทุกคำขอจาก Dispatcher ไป NGINX แนบ `Authorization: Bearer <AI_API_KEY>` และ NGINX ตอบ `401` เมื่อไม่มีหรือไม่ตรง · ไม่ commit `.env` · token · storage state · ไม่พิมพ์ key ลงล็อก · session cookie `HttpOnly` + `SameSite=Lax` · Test API ต้อง `ENABLE_TEST_API=1` และ `X-Test-Key` · ภาพของร้านค้าไม่ถูกส่งออกนอกเครื่องเราและเครื่องที่เช่า |
-| **NFR-06** | ความถูกต้องของข้อมูลและการตรวจย้อน | Outbox ใช้ `FOR UPDATE SKIP LOCKED` และ advisory lock กัน race ของ G4/G6 · `overrides` เพิ่มอย่างเดียว · `original_status` เขียนครั้งเดียว · `X-Request-Id`/`X-Upstream` บันทึกตามที่ NGINX ส่ง ไม่สร้างเอง · ล็อก NGINX ใช้ `log_format hw` ช่องสุดท้าย `<STUDENT_TAG>` ไฟล์เดียวต่อเนื่องไม่หมุน |
+| **NFR-06** | ความถูกต้องของข้อมูลและการตรวจย้อน | Outbox ใช้ `FOR UPDATE SKIP LOCKED` และ advisory lock กัน race ของ G4/G6 · `overrides` เพิ่มอย่างเดียว · `original_status` เขียนครั้งเดียว · `X-Request-Id`/`X-Upstream` บันทึกตามที่ NGINX ส่ง ไม่สร้างเอง · ล็อก NGINX ใช้ `log_format hw` ช่องสุดท้าย `hw-3a-omhr9x` ไฟล์เดียวต่อเนื่องไม่หมุน |
 | **NFR-07** | ทำซ้ำได้และกันข้อมูลรั่ว | seed ทุกไลบรารี = `SEED` จาก nonce · ไม่ใช้ Test Set (216 ภาพ) หรือชุดวัดผลลับในการเทรน เลือก checkpoint หรือเลือก `conf_threshold` · ช่วง `train` ≤ **60 นาที** และ ≥ **10 epoch** · `selected_checkpoint` เลือกจาก Validation เท่านั้น |
 | **NFR-08** | ทดสอบอัตโนมัติได้ | ทุกหน้ามี `data-testid` และ `data-*` ครบตามข้อกำหนดของเว็บเพื่อการตรวจ · `/results` ≥ 300 แถวไม่แบ่งหน้า · ค่าคงที่ของกติกาอยู่ใน `web/lib/rules.ts` ไฟล์เดียว มี unit test ครบทุกค่าขอบของ R1–R4 และ G1–G10 |
 
