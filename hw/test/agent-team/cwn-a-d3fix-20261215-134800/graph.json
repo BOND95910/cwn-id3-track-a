@@ -1,0 +1,23 @@
+{
+ "goal": "แก้ Test Plan ของ CoolerCheck (ข้อ 10) ตามผลตรวจไขว้รอบ 2 ที่ยังค้าง แล้วให้ผู้ตรวจค่ายอื่นยืนยัน",
+ "defaults": {
+  "difficulty": 1,
+  "timeout": 600
+ },
+ "nodes": [
+  {
+   "id": "D3FIX",
+   "depends_on": [],
+   "difficulty": 2,
+   "cwd": "/workspace/cwn-a-d",
+   "timeout": 1200,
+   "type": "review",
+   "worker": "yolo",
+   "reviewer": "cyolo",
+   "criteria": "ผู้ตรวจไขว้รอบยืนยัน · เปิด /workspace/cwn-a-d/test/TEST-PLAN.md เฉพาะแถว TC-G5-5 · TC-ART-1 · ตาราง Traceability แถว FR-14 และ US-17 · หัวข้อสภาพแวดล้อม และหัวข้อประวัติการแก้ · เทียบกับ /workspace/cwn-a-d/docs/REQUIREMENTS.md แถว G5 · FR-14 · NFR-07\nตรวจเฉพาะ 3 ข้อนี้ว่าแก้แล้วหรือยัง:\n1. (สูง) TC-G5-5: ตอนนี้ใช้ MOCK_DELAY_MS=59800 แล้วอ้างว่าแทนเส้น 60 วินาที · แก้เป็น MOCK_DELAY_MS=60000 ตรงตัว และผลที่คาดตาม docs/REQUIREMENTS.md แถว G5 (ตอบครบที่ 60 → สำเร็จ · data-attempts=1) · ลบเหตุผลเรื่อง 59.8 วินาทีออก · ถ้าเว็บหมดเวลาที่ 60 วินาทีพอดี นั่นคือเว็บผิดที่ D4 ต้องรายงาน ไม่ใช่เหตุให้เลื่อนข้อมูลทดสอบ\n2. (สูง) TC-ART-1: ทำซ้ำในโหมดจำลองไม่ได้ · แก้ให้เงื่อนไขก่อนเริ่มชัดว่ารันหลังจบระยะ M กับไฟล์ที่ commit แล้วใน hw/results/train/ (train-config.json · model-card.json · split.json) ซึ่ง sha256 ถูกล็อกใน evidence/live/heartbeat.jsonl จึงได้ผลเดิมทุกครั้ง · ผลที่คาดเป็นตัวเลขตาม REQUIREMENTS FR-14 และ NFR-07 · ระบุในหัวข้อสภาพแวดล้อมว่าเป็น Test Case เดียวที่ตรวจไฟล์ใน repository แทนเว็บโหมดจำลอง และรันเมื่อใด\n3. (กลาง) Traceability FR-14 / US-17: ให้สอดคล้องกับข้อ 2\nไม่ต้องตรวจส่วนอื่นของแผน · อนุมัติเมื่อทั้ง 3 ข้อแก้แล้ว · ถ้ายังไม่ผ่านให้บอกข้อที่ค้างพร้อมระดับและวิธีแก้",
+   "max_rounds": 1,
+   "review_difficulty": 1,
+   "prompt": "คุณคือผู้เขียน Test Plan เดิม · แก้ไฟล์ /workspace/cwn-a-d/test/TEST-PLAN.md ไฟล์เดียว ตามผลตรวจไขว้รอบ 2 ที่ยังค้าง 3 ข้อ:\n1. (สูง) TC-G5-5: ตอนนี้ใช้ MOCK_DELAY_MS=59800 แล้วอ้างว่าแทนเส้น 60 วินาที · แก้เป็น MOCK_DELAY_MS=60000 ตรงตัว และผลที่คาดตาม docs/REQUIREMENTS.md แถว G5 (ตอบครบที่ 60 → สำเร็จ · data-attempts=1) · ลบเหตุผลเรื่อง 59.8 วินาทีออก · ถ้าเว็บหมดเวลาที่ 60 วินาทีพอดี นั่นคือเว็บผิดที่ D4 ต้องรายงาน ไม่ใช่เหตุให้เลื่อนข้อมูลทดสอบ\n2. (สูง) TC-ART-1: ทำซ้ำในโหมดจำลองไม่ได้ · แก้ให้เงื่อนไขก่อนเริ่มชัดว่ารันหลังจบระยะ M กับไฟล์ที่ commit แล้วใน hw/results/train/ (train-config.json · model-card.json · split.json) ซึ่ง sha256 ถูกล็อกใน evidence/live/heartbeat.jsonl จึงได้ผลเดิมทุกครั้ง · ผลที่คาดเป็นตัวเลขตาม REQUIREMENTS FR-14 และ NFR-07 · ระบุในหัวข้อสภาพแวดล้อมว่าเป็น Test Case เดียวที่ตรวจไฟล์ใน repository แทนเว็บโหมดจำลอง และรันเมื่อใด\n3. (กลาง) Traceability FR-14 / US-17: ให้สอดคล้องกับข้อ 2\nอ่านประกอบ: /workspace/cwn-a-d/docs/REQUIREMENTS.md (แถว G5 · FR-14 · NFR-07) · /workspace/cwn-a-d/docs/TEST-DATA.md (แถว Dataset)\nเพิ่มแถวในหัวข้อ \"ประวัติการแก้\" ท้ายไฟล์ (รอบ 3) ให้ครบทั้ง 3 ข้อ · ปรับตารางนับถ้าจำนวนเปลี่ยน · ห้ามแก้ส่วนอื่น · ห้ามเขียนไฟล์อื่นหรือทำสำเนาที่อื่น\nเมื่อเสร็จ ตอบ 1–2 บรรทัด: แก้อะไร · จำนวน Test Case"
+  }
+ ]
+}

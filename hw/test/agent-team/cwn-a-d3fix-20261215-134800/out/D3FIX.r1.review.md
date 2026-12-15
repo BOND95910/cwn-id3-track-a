@@ -1,0 +1,2 @@
+APPROVED  
+TC-G5-5 ใช้ `DELAY(60000)` และคาด `OK` กับ `data-attempts=1`; TC-ART-1 ระบุเงื่อนไขทำซ้ำและตัวเลขตาม FR-14/NFR-07; Traceability FR-14/US-17 สอดคล้องกัน ตารางประวัติรอบ 3 ครบ จำนวน 80 Test Case (Must 66 · Should 14)
