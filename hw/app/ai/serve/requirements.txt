@@ -1,0 +1,4 @@
+# serving (ai/serve/server.py) on top of ai/train/requirements.txt: pip install -r ai/serve/requirements.txt
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9

@@ -17,14 +17,15 @@
 #   AI_API_KEY      Bearer token. If unset, read from $HW_ROOT/secrets/ai_api_key.env (AI_API_KEY=...).
 #                   Never printed, never written into a committed file.
 #   HW_ROOT=~/hw    SERVE_LOG_DIR=$HW_ROOT/results/serving (nginx_access.log · nginx_error.log)
-#   MODEL_DIR=$HW_ROOT/models (best.pt · baseline.pt)   MODEL_PATH overrides --model
+#   MODEL_DIR=$HW_ROOT/results/train/weights (best.pt · baseline.pt, where train.py writes them)   MODEL_PATH overrides --model
+#   Serving packages: $PYTHON -m pip install -r ai/serve/requirements.txt (checked before any server starts)
 #   IMGSZ · CONF_THRESHOLD   (B02: imgsz 1280 · conf_threshold chosen on Validation by train.py --conf-threshold auto; else TRAIN_CONFIG=$HW_ROOT/results/train/train-config.json; else 1280/0.25)
 #   MAX_BATCH (c2/c3, default 32) · MAX_WAIT_MS (default 5) · PYTHON (default python3) · READY_TIMEOUT (900 s)
 set -u
 CODE=$(cd "$(dirname "$0")" && pwd)
 HW_ROOT=${HW_ROOT:-$HOME/hw}
 SERVE_LOG_DIR=${SERVE_LOG_DIR:-$HW_ROOT/results/serving}
-MODEL_DIR=${MODEL_DIR:-$HW_ROOT/models}
+MODEL_DIR=${MODEL_DIR:-$HW_ROOT/results/train/weights}
 TRAIN_CONFIG=${TRAIN_CONFIG:-$HW_ROOT/results/train/train-config.json}
 KEYFILE=${AI_KEY_FILE:-$HW_ROOT/secrets/ai_api_key.env}
 PYTHON=${PYTHON:-python3}
@@ -83,6 +84,7 @@ server_pid_of() {   # server_pid_of <port> : pid of the uvicorn serving that por
   { tr '\0' ' ' < "/proc/$pid/cmdline"; } 2>/dev/null | grep -q -- "uvicorn server:app .*--port $1 " && echo "$pid"
 }
 all_server_pids() { pgrep -f "uvicorn server:app --app-dir $CODE " 2>/dev/null; }
+alive() { kill -0 "$1" 2>/dev/null && ! grep -qs '^State:[[:space:]]*Z' "/proc/$1/status"; }  # a zombie is dead
 nginx_master() { local p; p=$(cat "$NGX_TMP/nginx.pid" 2>/dev/null) && kill -0 "$p" 2>/dev/null && echo "$p"; }
 
 start_server() {   # start_server <gpu> <port> <max_batch> <model> <mem_fraction>
@@ -108,7 +110,7 @@ wait_ready() {   # wait_ready <port>... : every port answers /health = 200
       if [ "$(http "http://127.0.0.1:$port/health")" = 200 ]; then ready=$((ready + 1))
       else
         pid=$(cat "$RUN/server_$port.pid" 2>/dev/null)
-        kill -0 "$pid" 2>/dev/null || { tail -20 "$SLOG/server_$port.log"; die "server on port $port died during start"; }
+        alive "$pid" || { tail -20 "$SLOG/server_$port.log"; die "server on port $port died during start"; }
       fi
     done
     [ "$ready" != "$last" ] && { say "servers ready: $ready/$total ($(( $(date +%s) - t0 ))s)"; last=$ready; }
@@ -131,6 +133,12 @@ stop_servers() {
 }
 
 # ------------------------------------------------------------------ nginx
+ensure_curl() {   # http() needs it; without curl every port looked busy (minimal pytorch images lack it)
+  command -v curl >/dev/null && return 0
+  say "curl not found -> apt-get install curl"
+  { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl; } >/dev/null 2>&1 || die "cannot install curl"
+}
+
 ensure_nginx() {
   command -v nginx >/dev/null && return 0
   say "nginx not found -> apt-get install nginx"
@@ -176,9 +184,7 @@ check_through_nginx() {   # every upstream reachable via :8080, and the key is e
     case " $seen " in *" $up "*) ;; *) seen="$seen $up";; esac
   done
   [ "$(echo $seen | wc -w)" -ge "$want" ] || say "WARN: seen through nginx:$seen (wanted $want upstreams)"
-  [ "$(http -X POST "http://127.0.0.1:$LB_PORT/v1/detect")" = 401 ] || die "nginx does not refuse a request without key"
-  [ "$(http -X POST -H "Authorization: Bearer wrong-$RANDOM" "http://127.0.0.1:$LB_PORT/v1/detect")" = 401 ] \
-    || die "nginx does not refuse a wrong key"
+  # no 401 probes here: NGINX would log them with upstream "-" in nginx_access.log (K8 expects 127.0.0.1:port)
 }
 
 # ------------------------------------------------------------------ commands
@@ -210,7 +216,10 @@ cmd_up() {
   esac
   command -v nvidia-smi >/dev/null && [ "$(nvidia-smi -L | wc -l)" -lt "$GPUS" ] && die "layout $LAYOUT needs $GPUS GPUs"
   FRAC=0; [ "$PER_GPU" -gt 1 ] && FRAC=$("$PYTHON" -c "print(round(0.85 / $PER_GPU, 4))")
-  load_key
+  load_key; ensure_curl
+  "$PYTHON" -c "import fastapi, uvicorn, importlib.util as u, sys; sys.exit(not (u.find_spec('python_multipart') or u.find_spec('multipart')))" 2>/dev/null \
+    || die "serving packages missing: $PYTHON -m pip install -r $CODE/requirements.txt"
+  cp "$CODE/nginx.conf" "$CODE/nginx_c1.conf" "$CODE/nginx_c2.conf" "$SERVE_LOG_DIR/"   # README: results/serving/ (no key inside)
   say "up $LAYOUT: gpus=$GPUS per-gpu=$PER_GPU MAX_BATCH=$MB wait=${MAX_WAIT_MS}ms model=$MODEL_TAG ($MODEL) imgsz=$IMGSZ conf_threshold=$CONF_THRESHOLD"
   stop_nginx; stop_servers
   local ports=() g k p

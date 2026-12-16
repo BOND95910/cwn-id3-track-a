@@ -11,14 +11,14 @@ export ROBOFLOW_API_KEY=...                       # จาก env เท่า�
 python ai/train/prepare_data.py                   # data.yaml · split.json · DATA-CARD.md
 
 echo train > ~/hw/PHASE
-python ai/train/train.py --imgsz 1280 --epochs 30 --batch 8 --device 0 --conf-threshold auto
+python ai/train/train.py --device 0                # defaults = DECISION.md: imgsz 1280 · epochs 24 · batch 16 · conf auto
 #   ล้มกลางทาง → python ai/train/train.py --resume   (ล็อกต่อเนื่อง · เวลาเทรนรวมทุกรอบ)
 
 echo eval > ~/hw/PHASE
 python ai/train/eval_val.py --device 0            # val_predictions.jsonl · val_metrics.json
 ```
 
-ค่าเริ่มต้น imgsz 1280 · epochs 30 · batch 8 เป็นค่าชั่วคราว ค่าจริงตาม `ai/train/DECISION.md` (B02) ให้ส่งผ่าน argument
+ค่าเริ่มต้นของ `train.py` คือค่าที่ตัดสินใน `ai/train/DECISION.md` (B02): imgsz 1280 · epochs 24 · batch 16 · ไม่ต้องส่ง argument เพิ่ม
 
 | สคริปต์ | ไฟล์ผล |
 |---|---|
@@ -32,7 +32,7 @@ python ai/train/eval_val.py --device 0            # val_predictions.jsonl · val
 - seed เดียวกับทุกไลบรารี + `deterministic=True` · จบตาม `--epochs` เท่านั้น (≥ 10 บน GPU · ไม่ใช้ `time=` · ปิด early stop)
 - `baseline.pt` = สำเนา `last.pt` ทันทีหลัง Ultralytics เซฟ epoch 3 เสร็จ (callback `on_model_save`) · ตัด optimizer ออก
 - `best.pt` = epoch ที่ fitness ของ Ultralytics บน validation สูงสุด
-- `conf_threshold` 1 ค่า: `auto` = กวาด 0.10–0.90 ทีละ 0.05 บน validation ด้วยโมเดลที่เทรน เลือก `status_agreement` สูงสุด (เสมอ → `wape_total` ต่ำกว่า) · ใช้ค่าเดียวกันกับ Baseline และ Serving
+- `conf_threshold` 1 ค่า: `auto` = กวาด 0.10–0.70 ทีละ 0.01 บน validation ด้วยโมเดลที่เทรน เลือก `status_agreement` สูงสุด (เสมอ → `wape_total` ต่ำกว่า) · ใช้ค่าเดียวกันกับ Baseline และ Serving
 - predict ใช้ `conf=0.10` · `iou=0.7` · `max_det=300` · `imgsz` จาก `train-config.json` · `conf` ปัด 4 ตำแหน่งก่อนนับ ฝั่ง Serving ควรใช้ค่าเดียวกันเพื่อให้ผล validation ใช้แทนได้
 
 ซ้อมบน CPU (ไม่ใช่ผลส่งจริง): `python ai/train/train.py --device cpu --fraction 0.05 --epochs 3 --imgsz 320 --batch 4 --conf-threshold 0.25`

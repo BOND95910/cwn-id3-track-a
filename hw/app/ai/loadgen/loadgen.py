@@ -72,6 +72,7 @@ import random
 import re
 import resource
 import shlex
+import shutil
 import socket
 import struct
 import subprocess
@@ -875,6 +876,10 @@ def cmd_eval(args):
     out_path = args.out or os.path.join(qdir, "baseline_predictions.jsonl" if args.model == "baseline"
                                         else "predictions.jsonl")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    if not args.out:  # README: results/quality/manifest.csv, written during the run so its hash is in the heartbeat
+        dst = os.path.join(qdir, "manifest.csv")
+        if not os.path.exists(dst) or not os.path.samefile(man, dst):
+            shutil.copyfile(man, dst)
     if os.path.exists(out_path) and os.path.getsize(out_path) > 0:
         if not args.overwrite:
             die(f"{out_path} already exists; README forbids re-sending items. Use --overwrite only for a dry run")

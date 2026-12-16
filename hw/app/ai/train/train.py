@@ -34,7 +34,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (CLASS_NAMES, CONF_MAX, CONF_MIN, NONCE, SEED, TAG, now_utc, results_dir,  # noqa: E402
+from common import (CLASS_NAMES, CONF_GRID, CONF_MAX, CONF_MIN, NONCE, SEED, TAG, now_utc, results_dir,  # noqa: E402
                     seed_everything, sha256_file, write_json)
 
 TRAIN_COLS = ["tag", "ts_utc", "step", "epoch", "train_loss", "lr", "gpu_mem_mb"]
@@ -422,7 +422,7 @@ def main() -> None:
         conf, _ = select_conf_threshold(weights_dir / "best.pt", res, int(cfg["image_size"]), a.device, a.eval_batch)
         cfg["conf_threshold"] = conf
         cfg["conf_selection"] = {"method": "max status_agreement on validation (trained) · ties: min wape_total",
-                                 "grid": [0.10, 0.90, 0.05], "file": "conf_sweep.csv"}
+                                 "grid": [CONF_GRID[0], CONF_GRID[-1], 0.01], "file": "conf_sweep.csv"}
 
     cfg.update({
         "learning_rate": run_info.get("learning_rate", cfg.get("learning_rate")),
