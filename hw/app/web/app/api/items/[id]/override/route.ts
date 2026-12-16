@@ -50,10 +50,6 @@ export async function POST(req: NextRequest, ctx: Ctx) {
         await c.query('ROLLBACK');
         return apiError(409, 'NOT_FINAL', `แก้ได้เฉพาะรายการที่มีสถานะ OK, WARN, ALERT หรือ INVALID (ตอนนี้ ${item.status})`);
       }
-      if (item.status === status) {
-        await c.query('ROLLBACK');
-        return apiError(400, 'SAME_STATUS', 'สถานะใหม่ต้องต่างจากสถานะปัจจุบัน');
-      }
       const o = await c.query<{ id: string; edited_at: Date }>(
         `INSERT INTO overrides (item_id, edited_by, status_before, status_after, reason)
          VALUES ($1, $2, $3, $4, $5) RETURNING id, edited_at`,

@@ -14,6 +14,7 @@ import {
   okRate10,
   parseMockFilename,
   pickLane,
+  nextStreak,
   retryAfterSeconds,
 } from '../lib/rules';
 
@@ -91,6 +92,19 @@ describe('G4 order 4:1', () => {
       seq.push(lane[0]);
     }
     expect(seq.join('')).toBe('uuuunuuuunu');
+  });
+  it('urgent taken with no normal waiting does not carry into the next batch (V9 without a reset)', () => {
+    let streak = 0;
+    for (let i = 0; i < 5; i++) streak = nextStreak(streak, pickLane(streak, 5 - i, 0) === 'urgent', 0);
+    let u = 10, n = 10;
+    const seq: string[] = [];
+    while (u + n > 0) {
+      const lane = pickLane(streak, u, n)!;
+      streak = nextStreak(streak, lane === 'urgent', n);
+      if (lane === 'urgent') u--; else n--;
+      seq.push(lane[0]);
+    }
+    expect(seq.join('')).toBe('uuuunuuuunuunnnnnnnn'); // never > 4 urgent while normal waits · all urgent before the 3rd normal
   });
 });
 

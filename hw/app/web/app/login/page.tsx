@@ -1,8 +1,7 @@
 // /login — login-username · login-password · login-submit · login-error (DESIGN §7 ส่วนที่ 4)
-import { redirect } from 'next/navigation';
 import LoginForm from '@/components/LoginForm';
 import { safeNextPath } from '@/components/home-path';
-import { currentUser, homePathFor } from '@/components/server/session';
+import { currentUser } from '@/components/server/session';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,8 +12,7 @@ export default async function LoginPage({ searchParams }: { searchParams: SP }) 
   const next = safeNextPath(sp.next);
   const denied = safeNextPath(sp.denied);
   const user = await currentUser();
-  // a logged-in user is sent on, except when they were just refused a page (G12): then show why
-  if (user && !denied) redirect(next ?? homePathFor(user));
+  // always render the form, also for a logged-in user: switching account in one browser goes through /login
 
   return (
     <div className="mx-auto mt-10 max-w-md rounded-lg border border-slate-200 bg-white p-8 shadow">

@@ -32,7 +32,7 @@ function assertCount(name: string, n: number): void {
 // ---------------------------------------------------------------------------
 
 export const STOCK_OK_MIN = 20 + variant;
-export const STOCK_WARN_MIN = 10;
+export const STOCK_WARN_MIN = 10 + variant;
 export const LOW_BRAND_MAX = 2 + variant;
 export const OUT_BRAND_N = 0;
 export const INVALID_TOTAL_MAX = 45;
@@ -173,6 +173,14 @@ export function pickLane(streak: number, urgentWaiting: number, normalWaiting: n
   if (urgentWaiting === 0) return 'normal';
   if (normalWaiting === 0) return 'urgent';
   return streak >= MAX_URGENT_STREAK ? 'normal' : 'urgent';
+}
+
+/**
+ * Streak after a pick. Counts only urgent items taken while a normal item waits: G4 limits that run, so
+ * urgent picks with no normal waiting must not carry over and push a later normal ahead of urgent work.
+ */
+export function nextStreak(streak: number, pickedUrgent: boolean, normalWaiting: number): number {
+  return pickedUrgent && normalWaiting > 0 ? streak + 1 : 0;
 }
 
 // ---------------------------------------------------------------------------

@@ -30,6 +30,7 @@ import {
   canRetry,
   countBoxes,
   evaluateStatus,
+  nextStreak,
   pickLane,
   type Counts,
   type Lane,
@@ -354,7 +355,7 @@ export async function claimNext(client: PoolClient): Promise<ClaimResult> {
     // seq only on the first claim; a re-queued item keeps its seq and does not move next_seq.
     const firstClaim = picked.seq === null;
     const nextSeq = firstClaim ? state.next_seq + 1 : state.next_seq;
-    const streak = picked.urgent ? state.consecutive_urgent + 1 : 0;
+    const streak = nextStreak(state.consecutive_urgent, picked.urgent, normalWaiting);
 
     const upd = await client.query<ClaimedItem>(
       `UPDATE items
