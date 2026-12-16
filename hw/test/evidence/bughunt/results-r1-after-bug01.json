@@ -1,0 +1,389 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\src\\cwn-track-a\\hw\\test\\e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-g",
+      "TC-R1-"
+    ],
+    "configFile": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\playwright.config.ts",
+    "rootDir": "C:/src/cwn-track-a/hw/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/src/cwn-track-a/hw/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/src/cwn-track-a/hw/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\src\\cwn-track-a\\hw\\test\\e2e",
+        "snapshotDir": "C:\\src\\cwn-track-a\\hw\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 120000,
+        "use": {
+          "browserName": "chromium",
+          "baseURL": "http://127.0.0.1:3430",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "video": {
+            "mode": "off",
+            "size": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "trace": "off",
+          "screenshot": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../evidence/bughunt/results-r1-after-bug01.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-rules.spec.ts",
+      "file": "01-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 R1 สต็อกรวมต่ำกว่าเส้น 10 (T 9)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2323,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:20:32.775Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-9daf4512e38fdde89efc",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-2 R1 เท่ากับเส้น 10 (T 10)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7180,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=\"result-row\"][data-item=\"a4_f3_s3.jpg\"]')\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-testid=\"result-row\"][data-item=\"a4_f3_s3.jpg\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"result-row\"][data-item=\"a4_f3_s3.jpg\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <tr data-seq=\"1\" data-unit=\"U1\" data-attempts=\"1\" data-urgent=\"false\" data-status=\"ALERT\" data-testid=\"result-row\" data-item=\"a4_f3_s3.jpg\" data-original-status=\"ALERT\" data-upstream=\"172.25.0.3:8201\" class=\"border-t border-slate-100 align-top\" data-id=\"c31e96c9-b41b-4046-adb5-5a1c4d4420c3\" data-request-id=\"32727aae9f60856b53e4306eaeebeef6\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"ALERT\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=\"result-row\"][data-item=\"a4_f3_s3.jpg\"]')\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-testid=\"result-row\"][data-item=\"a4_f3_s3.jpg\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"result-row\"][data-item=\"a4_f3_s3.jpg\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <tr data-seq=\"1\" data-unit=\"U1\" data-attempts=\"1\" data-urgent=\"false\" data-status=\"ALERT\" data-testid=\"result-row\" data-item=\"a4_f3_s3.jpg\" data-original-status=\"ALERT\" data-upstream=\"172.25.0.3:8201\" class=\"border-t border-slate-100 align-top\" data-id=\"c31e96c9-b41b-4046-adb5-5a1c4d4420c3\" data-request-id=\"32727aae9f60856b53e4306eaeebeef6\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"ALERT\"\u001b[22m\n\n    at C:\\src\\cwn-track-a\\hw\\test\\e2e\\01-rules.spec.ts:40:21",
+                    "location": {
+                      "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\01-rules.spec.ts",
+                      "column": 21,
+                      "line": 40
+                    },
+                    "snippet": " \u001b[90m 38 |\u001b[39m     \u001b[36mawait\u001b[39m expect(rows(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 39 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m row(page\u001b[33m,\u001b[39m file)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 40 |\u001b[39m     \u001b[36mawait\u001b[39m expect(r)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-status'\u001b[39m\u001b[33m,\u001b[39m status)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 41 |\u001b[39m     \u001b[36mawait\u001b[39m expect(r)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-original-status'\u001b[39m\u001b[33m,\u001b[39m status)\u001b[33m;\u001b[39m\n \u001b[90m 42 |\u001b[39m     \u001b[36mawait\u001b[39m expect(r)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-unit'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'U1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 43 |\u001b[39m     \u001b[36mawait\u001b[39m expect(r)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-urgent'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'false'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\01-rules.spec.ts",
+                        "column": 21,
+                        "line": 40
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=\"result-row\"][data-item=\"a4_f3_s3.jpg\"]')\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-testid=\"result-row\"][data-item=\"a4_f3_s3.jpg\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"result-row\"][data-item=\"a4_f3_s3.jpg\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <tr data-seq=\"1\" data-unit=\"U1\" data-attempts=\"1\" data-urgent=\"false\" data-status=\"ALERT\" data-testid=\"result-row\" data-item=\"a4_f3_s3.jpg\" data-original-status=\"ALERT\" data-upstream=\"172.25.0.3:8201\" class=\"border-t border-slate-100 align-top\" data-id=\"c31e96c9-b41b-4046-adb5-5a1c4d4420c3\" data-request-id=\"32727aae9f60856b53e4306eaeebeef6\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"ALERT\"\u001b[22m\n\n\n  38 |     await expect(rows(page)).toHaveCount(1);\n  39 |     const r = row(page, file);\n> 40 |     await expect(r).toHaveAttribute('data-status', status);\n     |                     ^\n  41 |     await expect(r).toHaveAttribute('data-original-status', status);\n  42 |     await expect(r).toHaveAttribute('data-unit', 'U1');\n  43 |     await expect(r).toHaveAttribute('data-urgent', 'false');\n    at C:\\src\\cwn-track-a\\hw\\test\\e2e\\01-rules.spec.ts:40:21"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:20:35.189Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\test-results\\01-rules-TC-R1-2-R1-เท่ากับเส้น-10-T-10-\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\01-rules.spec.ts",
+                    "column": 21,
+                    "line": 40
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-6216b28c235af0e16b10",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-3 R1 สูงกว่าเส้น 10 (T 11)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2254,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:20:42.765Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-0348ffb3da08946e2061",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-4 R1 ต่ำกว่าเส้น 20 (T 19)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2212,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:20:45.116Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-b9e5f0217f5f80a6c030",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-5 R1 เท่ากับเส้น 20 (T 20)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7174,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=\"result-row\"][data-item=\"a8_f6_s6.jpg\"]')\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-testid=\"result-row\"][data-item=\"a8_f6_s6.jpg\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"result-row\"][data-item=\"a8_f6_s6.jpg\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <tr data-seq=\"1\" data-unit=\"U1\" data-attempts=\"1\" data-status=\"WARN\" data-urgent=\"false\" data-testid=\"result-row\" data-item=\"a8_f6_s6.jpg\" data-original-status=\"WARN\" data-upstream=\"172.25.0.4:8101\" class=\"border-t border-slate-100 align-top\" data-id=\"b43eaed3-70da-4712-bfec-34927eb32f12\" data-request-id=\"83d37f5cd58b18291e304069fda3090e\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"WARN\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=\"result-row\"][data-item=\"a8_f6_s6.jpg\"]')\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-testid=\"result-row\"][data-item=\"a8_f6_s6.jpg\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"result-row\"][data-item=\"a8_f6_s6.jpg\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <tr data-seq=\"1\" data-unit=\"U1\" data-attempts=\"1\" data-status=\"WARN\" data-urgent=\"false\" data-testid=\"result-row\" data-item=\"a8_f6_s6.jpg\" data-original-status=\"WARN\" data-upstream=\"172.25.0.4:8101\" class=\"border-t border-slate-100 align-top\" data-id=\"b43eaed3-70da-4712-bfec-34927eb32f12\" data-request-id=\"83d37f5cd58b18291e304069fda3090e\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"WARN\"\u001b[22m\n\n    at C:\\src\\cwn-track-a\\hw\\test\\e2e\\01-rules.spec.ts:40:21",
+                    "location": {
+                      "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\01-rules.spec.ts",
+                      "column": 21,
+                      "line": 40
+                    },
+                    "snippet": " \u001b[90m 38 |\u001b[39m     \u001b[36mawait\u001b[39m expect(rows(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 39 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m row(page\u001b[33m,\u001b[39m file)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 40 |\u001b[39m     \u001b[36mawait\u001b[39m expect(r)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-status'\u001b[39m\u001b[33m,\u001b[39m status)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 41 |\u001b[39m     \u001b[36mawait\u001b[39m expect(r)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-original-status'\u001b[39m\u001b[33m,\u001b[39m status)\u001b[33m;\u001b[39m\n \u001b[90m 42 |\u001b[39m     \u001b[36mawait\u001b[39m expect(r)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-unit'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'U1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 43 |\u001b[39m     \u001b[36mawait\u001b[39m expect(r)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-urgent'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'false'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\01-rules.spec.ts",
+                        "column": 21,
+                        "line": 40
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=\"result-row\"][data-item=\"a8_f6_s6.jpg\"]')\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-testid=\"result-row\"][data-item=\"a8_f6_s6.jpg\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"result-row\"][data-item=\"a8_f6_s6.jpg\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <tr data-seq=\"1\" data-unit=\"U1\" data-attempts=\"1\" data-status=\"WARN\" data-urgent=\"false\" data-testid=\"result-row\" data-item=\"a8_f6_s6.jpg\" data-original-status=\"WARN\" data-upstream=\"172.25.0.4:8101\" class=\"border-t border-slate-100 align-top\" data-id=\"b43eaed3-70da-4712-bfec-34927eb32f12\" data-request-id=\"83d37f5cd58b18291e304069fda3090e\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"WARN\"\u001b[22m\n\n\n  38 |     await expect(rows(page)).toHaveCount(1);\n  39 |     const r = row(page, file);\n> 40 |     await expect(r).toHaveAttribute('data-status', status);\n     |                     ^\n  41 |     await expect(r).toHaveAttribute('data-original-status', status);\n  42 |     await expect(r).toHaveAttribute('data-unit', 'U1');\n  43 |     await expect(r).toHaveAttribute('data-urgent', 'false');\n    at C:\\src\\cwn-track-a\\hw\\test\\e2e\\01-rules.spec.ts:40:21"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:20:47.343Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\test-results\\01-rules-TC-R1-5-R1-เท่ากับเส้น-20-T-20-\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\01-rules.spec.ts",
+                    "column": 21,
+                    "line": 40
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-fe67b54b53604fd18d59",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-6 R1 สูงกว่าเส้น 20 (T 21)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2200,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:20:54.900Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-46f16d99f50434e3956e",
+          "file": "01-rules.spec.ts",
+          "line": 33,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T07:20:32.448Z",
+    "duration": 24807.722999999998,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

@@ -178,8 +178,8 @@ def main():
     must_ok, must_all = level["Must"]
     sh_ok, sh_all = level["Should"]
     sh_fail_unclassified = [t for t in ids if plan[t]["level"] == "Should" and outcome(res[t]) == "failed" and t not in classes]
-    high = [t for t, c in classes.items() if not t.startswith("_") and c.get("class") == "เว็บผิด" and c.get("severity") in ("Critical", "High")]
-    medium = [t for t, c in classes.items() if not t.startswith("_") and c.get("class") == "เว็บผิด" and c.get("severity") == "Medium"]
+    high = [t for t, c in classes.items() if not t.startswith("_") and c.get("class") == "เว็บผิด" and not c.get("fixed") and c.get("severity") in ("Critical", "High")]
+    medium = [t for t, c in classes.items() if not t.startswith("_") and c.get("class") == "เว็บผิด" and not c.get("fixed") and c.get("severity") == "Medium"]
     e4 = res.get("TC-G1-3", {}).get("ann", {}).get("elapsed-ms")
     if run2:
         flaky = [t for t in ids if outcome(res[t]) != outcome(run2[t])]

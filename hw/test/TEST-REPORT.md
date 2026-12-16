@@ -8,7 +8,7 @@
 
 | เรื่อง | ค่า |
 |---|---|
-| ระบบที่ทดสอบ | `hw/app` โหมดจำลอง · `docker compose -p cwn-a-e2e up -d --build` · `.env` คัดจาก `.env.example` (`AI_MODE=mock` · `BUG_MODE=0` · `ENABLE_TEST_API=1` · `MOCK_DELAY_MS=200`) · commit `9ee133d` ตาม `build-stamp` (HEAD ตอนสร้างรายงาน `9531b99`) |
+| ระบบที่ทดสอบ | `hw/app` โหมดจำลอง · `docker compose -p cwn-a-e2e up -d --build` · `.env` คัดจาก `.env.example` (`AI_MODE=mock` · `BUG_MODE=0` · `ENABLE_TEST_API=1` · `MOCK_DELAY_MS=200`) · commit `9ee133d` ตาม `build-stamp` (HEAD ตอนสร้างรายงาน `0a3a74a`) |
 | URL | `http://127.0.0.1:3430` · ก่อนทุก Test Case `POST /api/test/reset` (ยกเว้น TC-ART-1) |
 | เครื่องมือ | Windows 11 · Docker Desktop · Node v24.14.0 · `@playwright/test` 1.65.0 · Chromium (headless) · viewport 1280 × 720 · workers 1 · retries 0 · video on |
 | ไฟล์ทดสอบ | `test/e2e/fixtures/make_fixtures.py` (Pillow: JPEG 640 × 360 · ไฟล์ G2 ขนาดตรงไบต์ · ไฟล์ปลอม · PNG) |
@@ -22,8 +22,8 @@
 
 | สาเหตุของข้อที่ไม่ผ่าน | จำนวน |
 |---|---|
-| เว็บผิด | 0 |
-| แผนผิด | 2 |
+| เว็บผิด | 2 |
+| แผนผิด | 0 |
 | สคริปต์ผิด | 0 |
 
 | ระดับ | ผ่าน / ทั้งหมด |
@@ -98,7 +98,7 @@
 | 61 | TC-G11-1 | Must | ผ่าน | 4.6 | [`evidence/gif/TC-G11-1.gif`](../evidence/gif/TC-G11-1.gif) (3.7 วิ · 317 KB) |  |  |
 | 62 | TC-G12-1 | Must | ผ่าน | 2.6 | [`evidence/gif/TC-G12-1.gif`](../evidence/gif/TC-G12-1.gif) (1.5 วิ · 221 KB) |  |  |
 | 63 | TC-G12-2 | Must | ผ่าน | 3.2 | [`evidence/gif/TC-G12-2.gif`](../evidence/gif/TC-G12-2.gif) (3.7 วิ · 409 KB) |  |  |
-| 64 | TC-G12-3 | Must | ไม่ผ่าน | 9.0 | [`evidence/gif/TC-G12-3.gif`](../evidence/gif/TC-G12-3.gif) (9.6 วิ · 1368 KB) | แผนผิด | ขั้นอื่นผ่านทั้งหมด (/submit /results /report → /login · POST /api/submit = 403 · telemetry-pending 0) ไม่ผ่านเฉพาะ 'แสดง upstream-row' ทันทีหลัง RESET: DESIGN 6.5 + หัวข้อ 7 ส่วนที่ 3 ให้แถวมาจาก upstream_stats ที่ reset ล้าง และ data-upstream = ค่า X-Upstream ซึ่งรู้ได้หลังมีคำตอบเท่านั้น · เว็บแสดง 'ยังไม่มีคำตอบจาก upstream ใดตั้งแต่ reset' (0 แถว) ตรงกับ design |
+| 64 | TC-G12-3 | Must | ไม่ผ่าน | 9.0 | [`evidence/gif/TC-G12-3.gif`](../evidence/gif/TC-G12-3.gif) (9.6 วิ · 1368 KB) | เว็บผิด | ไม่ผ่านเฉพาะ 'แสดง upstream-row' ทันทีหลัง RESET (0 แถว) · README กำหนด upstream-row 1 แถวต่อ upstream และ data-count นับตั้งแต่ reset จึงต้องมีแถว count 0 ตั้งแต่ต้น (รอบ D4 จัดเป็น 'แผนผิด' ซึ่งผิด · รีวิวไขว้ 15 ธ.ค. ชี้) · ไม่รั่วข้อมูล แถวขึ้นเองหลังคำตอบแรก · แก้แล้ว commit `35775c0` (`web/lib/telemetry.ts`: แสดง upstream ที่ตั้งค่าไว้ทุกตัวตั้งแต่ต้นด้วย `data-count=0` · `AI_UPSTREAMS`) · ตรวจซ้ำผ่าน: `e2e/results-retest-telemetry.json` · GIF `hw/evidence/gif/TC-G12-3-retest.gif` (`build-stamp` = `0a3a74a`) · รันทั้งชุดซ้ำ `e2e/results-postfix.json` ผ่าน 79 ยังไม่รัน 1 (TC-ART-1) |
 | 65 | TC-G12-4 | Must | ผ่าน | 3.7 | [`evidence/gif/TC-G12-4.gif`](../evidence/gif/TC-G12-4.gif) (3.4 วิ · 410 KB) |  |  |
 | 66 | TC-G12-5 | Should | ผ่าน | 5.0 | [`evidence/gif/TC-G12-5.gif`](../evidence/gif/TC-G12-5.gif) (5.1 วิ · 318 KB) |  |  |
 | 67 | TC-AUTH-1 | Must | ผ่าน | 4.7 | [`evidence/gif/TC-AUTH-1.gif`](../evidence/gif/TC-AUTH-1.gif) (4.4 วิ · 824 KB) |  |  |
@@ -108,7 +108,7 @@
 | 71 | TC-DSP-1 | Must | ผ่าน | 2.4 | [`evidence/gif/TC-DSP-1.gif`](../evidence/gif/TC-DSP-1.gif) (2.1 วิ · 549 KB) |  |  |
 | 72 | TC-RES-1 | Must | ผ่าน | 2.9 | [`evidence/gif/TC-RES-1.gif`](../evidence/gif/TC-RES-1.gif) (3.2 วิ · 560 KB) |  |  |
 | 73 | TC-RES-2 | Should | ผ่าน | 18.8 | [`evidence/gif/TC-RES-2.gif`](../evidence/gif/TC-RES-2.gif) (2.0 วิ · 716 KB) |  |  |
-| 74 | TC-TEL-1 | Must | ไม่ผ่าน | 4.0 | [`evidence/gif/TC-TEL-1.gif`](../evidence/gif/TC-TEL-1.gif) (4.9 วิ · 935 KB) | แผนผิด | telemetry-pending = 7 ก่อน RESUME และ 0 กับผลรวม data-count = 10 ภายใน 4 วินาทีหลัง RESUME ผ่าน · ไม่ผ่านเฉพาะ 'upstream-row 2 แถวก่อน RESUME' ซึ่งตอนนั้นยังไม่มีคำตอบใดหลัง RESET จึงได้ 0 แถวตาม DESIGN 6.5 (แถว = upstream_stats ตั้งแต่ reset) |
+| 74 | TC-TEL-1 | Must | ไม่ผ่าน | 4.0 | [`evidence/gif/TC-TEL-1.gif`](../evidence/gif/TC-TEL-1.gif) (4.9 วิ · 935 KB) | เว็บผิด | ไม่ผ่านเฉพาะ 'upstream-row 2 แถวก่อน RESUME' (0 แถวเพราะยังไม่มีคำตอบหลัง RESET) · สาเหตุเดียวกับ TC-G12-3 · แก้แล้ว commit `35775c0` (`web/lib/telemetry.ts`: แสดง upstream ที่ตั้งค่าไว้ทุกตัวตั้งแต่ต้นด้วย `data-count=0` · `AI_UPSTREAMS`) · ตรวจซ้ำผ่าน: `e2e/results-retest-telemetry.json` · GIF `hw/evidence/gif/TC-TEL-1-retest.gif` (`build-stamp` = `0a3a74a`) · รันทั้งชุดซ้ำ `e2e/results-postfix.json` ผ่าน 79 ยังไม่รัน 1 (TC-ART-1) |
 | 75 | TC-LB-1 | Must | ผ่าน | 4.4 | [`evidence/gif/TC-LB-1.gif`](../evidence/gif/TC-LB-1.gif) (4.1 วิ · 1382 KB) |  |  |
 | 76 | TC-FO-1 | Must | ผ่าน | 22.6 | [`evidence/gif/TC-FO-1.gif`](../evidence/gif/TC-FO-1.gif) (8.1 วิ · 2096 KB) |  |  |
 | 77 | TC-SEC-1 | Should | ผ่าน | 4.1 | [`evidence/gif/TC-SEC-1.gif`](../evidence/gif/TC-SEC-1.gif) (4.1 วิ · 432 KB) |  |  |
@@ -120,12 +120,12 @@
 
 | # | เงื่อนไข | ค่าที่ต้องได้ | ผลจริง | สรุป |
 |---|---|---|---|---|
-| E1 | Must ผ่าน (BUG_MODE=0) | 100% (66 จาก 66) | 64 จาก 66 (97.0%) · ไม่ผ่าน: TC-G12-3 (แผนผิด), TC-TEL-1 (แผนผิด) | **ไม่ผ่าน (not met)** |
+| E1 | Must ผ่าน (BUG_MODE=0) | 100% (66 จาก 66) | 64 จาก 66 (97.0%) · ไม่ผ่าน: TC-G12-3 (เว็บผิด), TC-TEL-1 (เว็บผิด) | **ไม่ผ่าน (not met)** |
 | E2 | Should ผ่าน · ข้อไม่ผ่านจัดสาเหตุครบ | ≥ 90% (≥ 13 จาก 14) | 13 จาก 14 (92.9%) · ยังไม่จัดสาเหตุ 0 ข้อ | ผ่าน (met) |
 | E3 | ข้อบกพร่อง Critical/High ที่เปิด | 0 · Medium ≤ 2 | High/Critical 0 (—) · Medium 0 | ผ่าน (met) |
 | E4 | ชุด 30 รายการจบครบ (TC-G1-3) | ≤ 15 วินาที | 2.4 วินาที | ผ่าน (met) |
 | E5 | รัน 2 รอบติดกัน ผลรายข้อตรงกัน | 100% (flaky 0) | รอบ 1 กับรอบ 2 ต่างกัน 0 ข้อ จาก 80 | ผ่าน (met) |
-| E6 | มีผลใน TEST-REPORT และมี GIF · GIF ≤ 20 วินาที | 100% | มีผล 80 จาก 80 · มี GIF 79 จาก 80 (ไม่มี: TC-ART-1 · ยังไม่รัน) · GIF ยาวเกิน 20 วิ 0 ไฟล์ | **ไม่ผ่าน (not met)** |
+| E6 | มีผลใน TEST-REPORT และมี GIF · GIF ≤ 20 วินาที | 100% | มีผล 79 จาก 80 · มี GIF 79 จาก 80 (ไม่มี: TC-ART-1 · ยังไม่รัน) · GIF ยาวเกิน 20 วิ 0 ไฟล์ | **ไม่ผ่าน (not met)** |
 | E7 | FR (15) และ BR (16) มี Test Case ≥ 1 | 100% (31 จาก 31) | FR 15/15 · BR 16/16 | ผ่าน (met) |
 
 **สรุป Exit Criteria:** ยังไม่ผ่าน: E1, E6
@@ -134,12 +134,12 @@ GIF 79 ไฟล์ · รวม 45.5 MB (เพดาน 90 MB) · ใหญ่
 
 ## 5. ข้อผิดพลาดของแผนและสิ่งที่สคริปต์ทำต่างจากแผน
 
-- **แผนผิด · TC-G12-3 และ TC-TEL-1:** แผนคาด `upstream-row` ทันทีหลัง `RESET` ก่อนมีคำตอบจาก upstream ใด · FR-09 / US-16 เขียนว่า "1 แถวต่อ upstream" แต่ DESIGN 6.5 กำหนด `data-upstream` = ค่า `X-Upstream` และ `data-count` = จำนวนคำตอบตั้งแต่ reset (ตาราง `upstream_stats` ที่ `POST /api/test/reset` ล้าง) เว็บจึงไม่มีทางรู้ที่อยู่ upstream ก่อนมีคำตอบ · แผนควรส่งงานให้มีคำตอบก่อนตรวจแถว (เช่นตรวจหลัง `RESUME`) · ไม่ได้แก้ assertion
+- **จัดประเภทใหม่ · TC-G12-3 และ TC-TEL-1 (16 ธ.ค.):** รอบ D4 จัดเป็นแผนผิดโดยอ้าง DESIGN 6.5 (แถวมาจาก `upstream_stats` ที่ reset ล้าง) แต่ README หัวข้อ selector กำหนด `upstream-row` 1 แถวต่อ upstream และ `data-count` นับตั้งแต่ reset · ข้อผิดอยู่ที่ DESIGN และเว็บ ไม่ใช่แผน · แก้เว็บ `35775c0` แล้วรันซ้ำผ่านทั้ง 2 ข้อ (ข้อความ error รอบ D4 คือ 'upstream-row 0 แถวหลัง RESET' ตรงกับจุดที่แก้) · รันทั้งชุดซ้ำแบบไม่อัดวิดีโอบน image ที่มีการแก้นี้: ผ่าน 79 · ยังไม่รัน 1 (TC-ART-1) · ข้ออื่นผลเหมือนรอบ D4 ทุกข้อ (`e2e/results-postfix.json`)
 - **แผนขาดขั้น · `DELAY(ms)` (TC-G5-4 ถึง TC-G5-6):** ก่อนเขียนชุดทดสอบได้ลองทำตามแผนตรงตัว (`docker compose -p cwn-a-e2e up -d --force-recreate mock-ai-0 mock-ai-1`) แล้วพบว่า IP ของ `mock-ai-0` กับ `mock-ai-1` สลับกัน (172.25.0.3 ↔ 172.25.0.4) และ nginx โหมดจำลอง resolve ชื่อ upstream ครั้งเดียวตอนเริ่ม งาน 4 รายการถัดมาจึงเป็น `ERROR` `data-attempts=3` `data-upstream="detect"` ทั้งหมด · สคริปต์จึงเพิ่ม `docker compose -p cwn-a-e2e restart nginx` หลัง recreate ทุกครั้ง (ใน `helpers.ts` ฟังก์ชัน `delay`) ทำให้ผลของ TC-G5-4..6 วัดกติกา G5 จริง ไม่ใช่ปัญหา IP · แผนควรเพิ่มขั้นนี้ใน `DELAY(ms)`
 - **แผนขาดขั้น · `SEED` เกิน 200 รายการปกติ (TC-RES-2):** รอบลองแรก `SEED(staff1: 300 ไฟล์ · 10 ชุด)` ส่งติดกันแล้วชุดที่ 7 ได้ `429` เพราะ G6 (P + n > 200) ซึ่งเว็บทำถูก · จัดเป็นสคริปต์ผิดในรอบลองและแก้แล้ว: ก่อนส่งชุดที่ทำให้ยอดเกิน 200 สคริปต์รอจน `telemetry-pending` + 30 ≤ 200 (อ่านจาก `/telemetry` ด้วย `admin1`) ทุกชุดยังต้องได้ `201` เหมือนเดิม · แผนควรระบุการรอนี้
 - **ส่วนที่สคริปต์ทำเพิ่มจากแผน (ไม่กระทบ assertion):** TC-FO-1 หลัง `docker compose start mock-ai-1` สั่ง `restart nginx` ด้วย (เหตุผลเดียวกับข้อ DELAY) · TC-LB-1 ตรวจเสริมนอกเบราว์เซอร์โดยอ่าน `hw/app/logs/nginx_access.log` ตามที่แผนเขียน (กรองเฉพาะบรรทัด `/v1/detect` ตั้งแต่เริ่มข้อ) · ไฟล์ภาพทั่วไปใช้ไบต์ JPEG 640 × 360 ไฟล์เดียวกันภายใต้ชื่อไฟล์ตามแผน (mock อ่านเฉพาะชื่อไฟล์ · TEST-DATA หัวข้อ 1) ส่วนไฟล์ G2 ใช้ไฟล์ขนาดตรงไบต์ที่ `make_fixtures.py` สร้าง
 - **TC-G5-5 (60,000 ms ตรงตัว):** ผ่านทั้ง 2 รอบ (`OK` `data-original-status=OK` `data-attempts=1`) · แผนหัวข้อ 1.1 ระบุเองว่าเส้นระดับมิลลิวินาทีแข่งกันระหว่าง timeout ของ Dispatcher กับ NGINX ผลนี้จึงยืนยันได้แค่ว่าเว็บไม่ตัดที่ 60 วินาทีพอดีใน 2 รอบนี้
-- **TC-ART-1:** ยังไม่รัน · รอระยะ M (ยังไม่มี `hw/results/train/`) · ทดสอบถูกเขียนให้อ่านไฟล์ทั้ง 3 และตรวจ sha256 กับ `evidence/live/heartbeat.jsonl` เมื่อไฟล์มีแล้ว · ชื่อ key ใน JSON (`seed` · `epochs` · `train_minutes` · `conf_threshold` · `selected_checkpoint` · `train`/`val`) เป็นค่าที่เดาไว้ ต้องตรวจกับไฟล์จริงหลังระยะ M · ไม่นับเป็นผ่านหรือไม่ผ่าน และยังไม่มี GIF
+- **TC-ART-1:** ยังไม่รัน · รอระยะ M (ยังไม่มี `hw/results/train/`) · ทดสอบอ่านไฟล์ทั้ง 3 ตรวจ sha256 กับ `evidence/live/heartbeat.jsonl` (จาก `$HEARTBEAT` หรือ branch `evidence-live`) และแสดงทุกข้อบนหน้าเว็บก่อน assert จึงมีวิดีโอและ GIF · ชื่อ key ตรวจกับไฟล์จากการซ้อม `train.py` บน CPU แล้ว (`seed` · `epochs` · `train_seconds` · `conf_threshold` · `selected_checkpoint`) · ลองรันกับไฟล์ซ้อม (4 epoch) ได้ไม่ผ่านเฉพาะ `epochs 4 (>= 10)` ตามคาด และไม่มี heartbeat ได้ไม่ผ่านพร้อมข้อความบอกวิธีหา
 - **GIF:** เริ่มที่เฟรมแรกที่ไม่ใช่หน้าว่าง (ขั้นเตรียมข้อมูลผ่าน API ไม่อยู่ใน GIF) และจบ 1.5 วินาทีหลังป้าย `rec-end` · Chromium ไม่ส่งเฟรมระหว่างที่หน้าว่างรอเตรียมข้อมูล และบางข้อที่เปลี่ยนหน้าเร็วมากเห็นเฉพาะหน้าสุดท้าย (เช่น TC-G10-1 เห็นเฉพาะ `/report` ที่เป็นผลของข้อ) · ไม่มี GIF ใดต้องเร่งความเร็วหรือตัดทิ้ง
 
 ## 6. วิธีรันซ้ำ

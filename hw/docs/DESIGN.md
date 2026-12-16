@@ -359,6 +359,7 @@ upstream detect {
 ### 6.5 `upstream-row` บน `/telemetry`
 - ทุกคำตอบ HTTP (แม้ 500) จาก upstream ใด → `upstream_stats.response_count += 1` · `last_response_at = now()` · สำเร็จ → `last_ok_at` · ล้มเหลว → `last_fail_at`
 - `data-upstream` = ค่าเดียวกับ `X-Upstream` · `data-count` = `response_count` ตั้งแต่ reset
+- แถวของ upstream ที่ตั้งค่าไว้แสดงตั้งแต่ต้นด้วย `data-count = 0` (1 แถวต่อ upstream แม้ยังไม่มีคำตอบหลัง reset): รายชื่อจาก `AI_UPSTREAMS` (`host:port` คั่นด้วย `,`) · ไม่ตั้งในโหมดจำลอง = `mock-ai-0:8101,mock-ai-1:8201` · แปลงชื่อเป็น `ip:port` แบบเดียวกับ `X-Upstream` และจำที่อยู่ล่าสุดไว้เมื่อ container หยุด (แก้ 16 ธ.ค. · เดิมแถวมาจาก `upstream_stats` อย่างเดียว)
 - `data-state = "down"` เมื่อ (ก) คำขอล่าสุดที่ส่งไป upstream นี้ล้มเหลว (`last_fail_at > last_ok_at`) หรือ (ข) ไม่มีคำตอบจาก upstream นี้ใน 30 วินาทีล่าสุด ขณะที่ upstream อื่นมี · มิฉะนั้น `"up"`
 
 ---
