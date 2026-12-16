@@ -197,7 +197,7 @@ def main():
         ("E3", "ข้อบกพร่อง Critical/High ที่เปิด", "0 · Medium ≤ 2", f"High/Critical {len(high)} ({', '.join(high) or '—'}) · Medium {len(medium)}", not high and len(medium) <= 2),
         ("E4", "ชุด 30 รายการจบครบ (TC-G1-3)", "≤ 15 วินาที", f"{int(e4) / 1000:.1f} วินาที" if e4 else "ไม่มีค่า", bool(e4) and int(e4) <= 15000),
         ("E5", "รัน 2 รอบติดกัน ผลรายข้อตรงกัน", "100% (flaky 0)", e5[0], e5[1]),
-        ("E6", "มีผลใน TEST-REPORT และมี GIF · GIF ≤ 20 วินาที", "100%", f"มีผล {total} จาก {total} · มี GIF {with_gif} จาก {total}" + (f" (ไม่มี: {', '.join(no_gif)} · ยังไม่รัน)" if no_gif else "") + f" · GIF ยาวเกิน 20 วิ {len(gif_long)} ไฟล์", with_gif == total and not gif_long),
+        ("E6", "มีผลใน TEST-REPORT และมี GIF · GIF ≤ 20 วินาที", "100%", f"มีผล {total - count['skipped']} จาก {total} · มี GIF {with_gif} จาก {total}" + (f" (ไม่มี: {', '.join(no_gif)} · ยังไม่รัน)" if no_gif else "") + f" · GIF ยาวเกิน 20 วิ {len(gif_long)} ไฟล์", with_gif == total and not count['skipped'] and not gif_long),
         ("E7", "FR (15) และ BR (16) มี Test Case ≥ 1", "100% (31 จาก 31)", f"FR {fr_ok}/{len(fr)} · BR {br_ok}/{len(br)}", fr_ok + br_ok == 31 and len(fr) + len(br) == 31),
     ]
     w("## 4. Exit Criteria (TEST-PLAN หัวข้อ 4.2)")

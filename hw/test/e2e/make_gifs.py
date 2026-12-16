@@ -14,7 +14,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "evidence" / "gif"
-MAX_BYTES, MAX_S = 3 * 1024 * 1024, 20.0
+MAX_BYTES, MAX_S = 3_000_000, 20.0  # README "3 MB": the stricter decimal reading
 
 
 def specs(suite):
