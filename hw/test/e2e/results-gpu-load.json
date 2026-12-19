@@ -1,0 +1,294 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\src\\cwn-track-a\\hw\\test\\e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "90-gpu-scenes.spec.ts"
+    ],
+    "configFile": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\playwright.config.ts",
+    "rootDir": "C:/src/cwn-track-a/hw/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/src/cwn-track-a/hw/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/src/cwn-track-a/hw/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\src\\cwn-track-a\\hw\\test\\e2e",
+        "snapshotDir": "C:\\src\\cwn-track-a\\hw\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 120000,
+        "use": {
+          "browserName": "chromium",
+          "baseURL": "http://127.0.0.1:3430",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "trace": "off",
+          "screenshot": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results-gpu-load.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "90-gpu-scenes.spec.ts",
+      "file": "90-gpu-scenes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "gpu-e2e · C1: 10 items of ORDER through the web, both GPU groups up",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                    "line": 29,
+                    "column": 13
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T18:35:39.944Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                        "line": 29,
+                        "column": 13
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "33efb2f52737c4a9ae88-7af6607af7772c3c90b3",
+          "file": "90-gpu-scenes.spec.ts",
+          "line": 29,
+          "column": 13
+        },
+        {
+          "title": "gpu-load · /telemetry during load c3: counters of both GPU groups rise",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "rec-start",
+                  "description": "353"
+                },
+                {
+                  "type": "counts",
+                  "description": "{\"g0\":[6,27],\"g1\":[4,23]}"
+                },
+                {
+                  "type": "rec-end",
+                  "description": "14111"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15346,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T18:35:39.945Z",
+                  "annotations": [
+                    {
+                      "type": "rec-start",
+                      "description": "353"
+                    },
+                    {
+                      "type": "counts",
+                      "description": "{\"g0\":[6,27],\"g1\":[4,23]}"
+                    },
+                    {
+                      "type": "rec-end",
+                      "description": "14111"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\test-results\\90-gpu-scenes-gpu-load-·-t-5576b-ers-of-both-GPU-groups-rise\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33efb2f52737c4a9ae88-f57a59d2a86cb30020c9",
+          "file": "90-gpu-scenes.spec.ts",
+          "line": 68,
+          "column": 14
+        },
+        {
+          "title": "gpu-failover · /telemetry seconds 25–45: GPU 1 group down, GPU 0 keeps serving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                    "line": 86,
+                    "column": 18
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-19T18:35:55.396Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "C:\\src\\cwn-track-a\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                        "line": 86,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "33efb2f52737c4a9ae88-d91ba82669e3fd45cd93",
+          "file": "90-gpu-scenes.spec.ts",
+          "line": 86,
+          "column": 18
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-19T18:35:39.620Z",
+    "duration": 15838.149000000001,
+    "expected": 1,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

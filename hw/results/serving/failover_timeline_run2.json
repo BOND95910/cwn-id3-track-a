@@ -1,0 +1,19 @@
+{
+  "tag": "hw-3a-omhr9x",
+  "t0_utc": "2026-12-19T18:53:44.580Z",
+  "stop_utc": "2026-12-19T18:54:14.624Z",
+  "restart_utc": "2026-12-19T18:55:15.670Z",
+  "stopped_upstreams": [
+    "127.0.0.1:8201",
+    "127.0.0.1:8202",
+    "127.0.0.1:8203",
+    "127.0.0.1:8204"
+  ],
+  "n_users": 96,
+  "run": 2,
+  "duration_s": 90,
+  "planned_stop_at_s": 30,
+  "stop_at_s": 30.044,
+  "stop_cmd_rc": 0,
+  "restart_cmd_rc": 0
+}

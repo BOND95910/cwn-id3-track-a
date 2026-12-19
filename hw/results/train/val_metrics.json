@@ -1,0 +1,27 @@
+{
+  "tag": "hw-3a-omhr9x",
+  "conf_threshold": 0.35,
+  "imgsz": 1280,
+  "M": 486,
+  "seconds": 22.4,
+  "created_utc": "2026-12-19T18:02:26.777Z",
+  "baseline": {
+    "M": 486,
+    "agree": 399,
+    "status_agreement": 82.1,
+    "wape_cola": 8.4,
+    "wape_fanta": 16.5,
+    "wape_sprite": 9.6,
+    "wape_total": 7.9
+  },
+  "trained": {
+    "M": 486,
+    "agree": 470,
+    "status_agreement": 96.7,
+    "wape_cola": 5.3,
+    "wape_fanta": 4.6,
+    "wape_sprite": 4.3,
+    "wape_total": 3.8
+  },
+  "delta_status_agreement": 14.6
+}

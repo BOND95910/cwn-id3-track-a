@@ -1,0 +1,10 @@
+# CoolerCheck · hw-3a-omhr9x · roboflow-100/soda-bottles v4 (CC BY 4.0) · Test Set not used
+# answer keys: coca-cola -> cola · fanta -> fanta · sprite -> sprite
+path: /root/hw/data/coolercheck
+train: train/images
+val: valid/images
+nc: 3
+names:
+  0: coca-cola
+  1: fanta
+  2: sprite

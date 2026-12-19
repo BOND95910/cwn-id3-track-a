@@ -1,0 +1,51 @@
+{
+  "tag": "hw-3a-omhr9x",
+  "base_model": "yolo11s.pt",
+  "method": "finetune",
+  "seed": 4201905768,
+  "epochs": 24,
+  "batch_size": 16,
+  "learning_rate": 0.001429,
+  "image_size": 1280,
+  "gpus": 1,
+  "conf_threshold": 0.35,
+  "selected_checkpoint": "best.pt (epoch 23 · highest Ultralytics fitness 0.1·mAP50 + 0.9·mAP50-95 on the Validation Set)",
+  "nonce": "omhr9xwcstrx",
+  "classes": [
+    "coca-cola",
+    "fanta",
+    "sprite"
+  ],
+  "device": "cuda:0",
+  "fraction": 1.0,
+  "optimizer": "AdamW",
+  "close_mosaic": 5,
+  "cache": "ram",
+  "amp": true,
+  "deterministic": true,
+  "early_stopping": false,
+  "time_limit_arg": null,
+  "baseline": {
+    "file": "baseline.pt",
+    "epoch": 3,
+    "rule": "copy of last.pt right after epoch 3 was saved"
+  },
+  "data": "/root/hw/results/train/data.yaml",
+  "ultralytics": "8.4.250",
+  "torch": "2.5.1+cu124",
+  "rehearsal": false,
+  "started_utc": "2026-12-19T17:50:42.050Z",
+  "conf_selection": {
+    "method": "max status_agreement on validation (trained) · ties: min wape_total",
+    "grid": [
+      0.1,
+      0.7,
+      0.01
+    ],
+    "file": "conf_sweep.csv"
+  },
+  "accumulate": 4,
+  "best_epoch": 23,
+  "train_seconds": 629.0,
+  "finished_utc": "2026-12-19T18:01:22.584Z"
+}

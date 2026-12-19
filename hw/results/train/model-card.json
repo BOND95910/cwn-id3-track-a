@@ -1,0 +1,29 @@
+{
+  "tag": "hw-3a-omhr9x",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 629.0,
+  "best_epoch": 23,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "d92d327694c5db68488eaa0be995fab5d7679386321a468051964824b1371fc9",
+      "bytes": 19238355
+    },
+    {
+      "name": "baseline.pt",
+      "sha256": "6a6813a6224f54477518badc8660cd674088a5ebfb4cbf53beff4ec2f827f5c5",
+      "bytes": 19264063
+    }
+  ],
+  "baseline_epoch": 3,
+  "classes": [
+    "coca-cola",
+    "fanta",
+    "sprite"
+  ],
+  "image_size": 1280,
+  "conf_threshold": 0.35,
+  "seed": 4201905768,
+  "epochs": 24,
+  "license": "weights fine-tuned from Ultralytics YOLO11s (AGPL-3.0) · data soda-bottles v4 (CC BY 4.0)"
+}
