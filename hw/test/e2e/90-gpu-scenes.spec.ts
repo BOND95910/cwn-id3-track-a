@@ -83,7 +83,10 @@ scene('load')('gpu-load · /telemetry during load c3: counters of both GPU group
   expect(sum(after.g1), 'GPU 1 counter rises').toBeGreaterThan(sum(before.g1));
 });
 
-// Start this together with `loadgen failover` (FAILOVER_T0 = its start, epoch ms); GPU 1 stops at second 30.
+// Start this together with `loadgen failover`; GPU 1 stops at second 30 of loadgen's clock. FAILOVER_T0 (epoch ms) =
+// when loadgen prints its "failover: N users ..." line + 1000 + 50 × procs ms (run_level t_begin; procs = 3 for 96
+// users). Not the launch time: on the GPU run loadgen's clock started 12.7 s after launch (likely re-reading the
+// 148 MB loadgen_raw.jsonl first; not measured).
 // Web traffic sent before the stop keeps GPU 1 "up" until 30 s after its last answer (lib/telemetry.ts rule b),
 // so: seed early (all 8 upstreams answer by ~t+12), stay quiet until GPU 1 is stopped, then seed again from
 // t+34: GPU 0 answers, GPU 1 cannot -> down by ~t+42 (sooner if NGINX reports it as failed, rule a).
