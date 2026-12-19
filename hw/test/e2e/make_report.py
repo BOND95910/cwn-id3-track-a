@@ -3,6 +3,7 @@
     python -X utf8 make_report.py
 
 Inputs: results.json (D4 run, BUG_MODE=0) · results-run2.json (2nd run for E5, optional) ·
+results-art.json / results-art-run2.json (TC-ART-1 run after phase M, optional; replaces its D4 skip) ·
 failure-classes.json (class + one-line reason for every failed Test Case, written after analysing the run) ·
 ../TEST-PLAN.md (level Must/Should, traceability) · ../../evidence/gif/*.gif
 """
@@ -80,13 +81,30 @@ def sh(*cmd, cwd=None):
 RESULT = {"passed": "ผ่าน", "failed": "ไม่ผ่าน", "timedOut": "ไม่ผ่าน (หมดเวลา)", "interrupted": "ไม่ผ่าน (ถูกขัดจังหวะ)"}
 
 
+def started_at(stats):
+    return datetime.fromisoformat(stats["startTime"].replace("Z", "+00:00")).astimezone(BKK)
+
+
+def late(name):
+    """Separate run of TC-ART-1 after phase M (TEST-PLAN 1.2): its results replace the D4 run's skip."""
+    p = HERE / name
+    if not p.exists():
+        return None, {}
+    stats, res = load(p)
+    return started_at(stats), res
+
+
 def main():
     stats, res = load(HERE / "results.json")
+    art_at, art = late("results-art.json")
+    res.update(art)
     run2_path = HERE / "results-run2.json"
     run2 = load(run2_path)[1] if run2_path.exists() else None
+    if run2 is not None:
+        run2.update(late("results-art-run2.json")[1])
     plan, fr, br = plan_rows()
     classes = json.loads((HERE / "failure-classes.json").read_text(encoding="utf8"))
-    started = datetime.fromisoformat(stats["startTime"].replace("Z", "+00:00")).astimezone(BKK)
+    started = started_at(stats)
 
     ids = list(plan)  # plan order
     missing = [i for i in ids if i not in res]
@@ -120,6 +138,8 @@ def main():
         elif o == "skipped":
             res_txt = r["ann"].get("skip", "")
             cls, why = "ยังไม่รัน", f"{res_txt} · ยังไม่มี GIF" if res_txt else "ยังไม่มี GIF"
+        if tc in art:
+            why = " · ".join(x for x in (why, f"รันแยกหลังจบระยะ M {art_at:%Y-%m-%d %H:%M} (`e2e/results-art.json`)") if x)
         shown = {"passed": "ผ่าน", "failed": RESULT.get(r["status"], "ไม่ผ่าน"), "skipped": "ยังไม่รัน"}[o]
         table.append(f"| {n} | {tc} | {p['level']} | {shown} | {r['ms'] / 1000:.1f} | {gif} | {cls} | {why} |")
 
@@ -136,7 +156,9 @@ def main():
     w("")
     w(f"**วันที่รัน:** {started:%Y-%m-%d %H:%M} (Asia/Bangkok) · ใช้เวลารวม {stats['duration'] / 60000:.1f} นาที  ")
     w("**ผู้รัน:** Claude Code (Claude Opus 5.5) ตามที่ผู้สอบสั่ง · รันแบบ black-box (อ่านเฉพาะ `docs/` ที่อนุญาต · `test/` · `docker-compose.yml` · `.env.example` · ไม่เปิด `BUGS-SECRET.md` และโค้ดเว็บ)  ")
-    w("**ที่มาของตัวเลข:** ตารางทั้งหมดสร้างจาก `test/e2e/results.json` ด้วย `test/e2e/make_report.py` · สาเหตุของข้อที่ไม่ผ่านอยู่ใน `test/e2e/failure-classes.json`")
+    w("**ที่มาของตัวเลข:** ตารางทั้งหมดสร้างจาก `test/e2e/results.json` ด้วย `test/e2e/make_report.py` · สาเหตุของข้อที่ไม่ผ่านอยู่ใน `test/e2e/failure-classes.json`" + ("  " if art else ""))
+    if art:
+        w(f"**TC-ART-1:** รันแยกเมื่อ {art_at:%Y-%m-%d %H:%M} (Asia/Bangkok) หลังจบระยะ M ตามแผนหัวข้อ 1.2 · ผลมาจาก `test/e2e/results-art.json` (รอบที่ 2 `results-art-run2.json`) แทนผล \"ยังไม่รัน\" ของรอบ D4")
     w("")
     w("## 1. สภาพแวดล้อม")
     w("")
@@ -227,6 +249,9 @@ def main():
     w("npx playwright test                       # -> results.json + test-results/*/video.webm")
     w("python make_gifs.py                       # -> ../../evidence/gif/TC-*.gif")
     w("VIDEO=off RESULTS_JSON=results-run2.json npx playwright test   # รอบที่ 2 สำหรับ E5")
+    w("# TC-ART-1 หลังจบระยะ M (อ่าน heartbeat จาก branch evidence-live: git fetch origin evidence-live)")
+    w("RESULTS_JSON=results-art.json npx playwright test 05-art.spec.ts && python make_gifs.py results-art.json")
+    w("VIDEO=off RESULTS_JSON=results-art-run2.json npx playwright test 05-art.spec.ts")
     w("python -X utf8 make_report.py             # -> ../TEST-REPORT.md")
     w("```")
     (TEST / "TEST-REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf8")

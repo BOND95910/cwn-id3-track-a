@@ -25,6 +25,16 @@ function heartbeat(): { from: string; text: string } | null {
   return null;
 }
 
+/** Latest sha256 per path in heartbeat.jsonl (README: the committed file must match the LATEST value).
+ *  recorder.py writes files = {"<label>/<path>": {sha256, bytes}} for new or changed files only. */
+function latestSha(text: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const line of text.split('\n')) {
+    if (line.trim()) for (const [p, h] of Object.entries<any>(JSON.parse(line).files ?? {})) out[p] = h.sha256;
+  }
+  return out;
+}
+
 /** First value found for any of the keys, searching nested objects. */
 function find(o: any, keys: string[]): any {
   if (!o || typeof o !== 'object') return undefined;
@@ -40,6 +50,8 @@ const size = (v: any) => (Array.isArray(v) ? v.length : typeof v === 'number' ? 
 test('TC-ART-1 ผลการเทรนครบตามกติกา (ตรวจไฟล์ใน repository)', async ({ page }) => {
   test.skip(!FILES.every((f) => fs.existsSync(path.join(TRAIN, f))), 'รอระยะ M');
   const hb = heartbeat();
+  const latest = hb ? latestSha(hb.text) : {};
+  const locked = (f: string) => latest[`results/train/${f}`];
   const json: Record<string, any> = {};
   const sha: Record<string, string> = {};
   for (const f of FILES) {
@@ -61,21 +73,21 @@ test('TC-ART-1 ผลการเทรนครบตามกติกา (ต
   const mark = (ok: boolean) => (ok ? 'PASS' : 'FAIL');
   await show(page, 'TC-ART-1 · hw/results/train (committed) + heartbeat of evidence-live', [
     `heartbeat: ${hb ? hb.from : 'NOT FOUND'}`,
-    ...FILES.map((f) => `${mark(!!hb && hb.text.includes(sha[f]))}  sha256 ${f} ${sha[f].slice(0, 16)}… in heartbeat`),
+    ...FILES.map((f) => `${mark(locked(f) === sha[f])}  sha256 ${f} ${sha[f].slice(0, 16)}… = latest in heartbeat (${(locked(f) ?? 'none').slice(0, 16)}…)`),
     `${mark(seed === 4201905768)}  seed ${seed} (4201905768)`,
     `${mark(epochs >= 10)}  epochs ${epochs} (>= 10)`,
     `${mark(minutes <= 60)}  train minutes ${minutes.toFixed(1)} (<= 60)`,
     `${mark(typeof conf === 'number')}  conf_threshold ${conf} (one number)`,
-    `${mark(selected !== '')}  selected_checkpoint ${selected || '-'}`,
+    `${mark(/validation/i.test(selected))}  selected_checkpoint ${selected || '-'} (chosen on Validation)`,
     `${mark(nTrain === 1547)}  split train ${nTrain} (1547) · ${mark(nVal === 486)} val ${nVal} (486) · ${mark(nTest === 0)} test ${nTest} (0)`,
   ]);
   expect(hb, 'evidence/live/heartbeat.jsonl (set HEARTBEAT or git fetch origin evidence-live)').toBeTruthy();
-  for (const f of FILES) expect(hb!.text, `sha256 of ${f} locked in heartbeat`).toContain(sha[f]);
+  for (const f of FILES) expect(locked(f), `sha256 of ${f} = its latest value in heartbeat`).toBe(sha[f]);
   expect(seed).toBe(4201905768);
   expect(epochs).toBeGreaterThanOrEqual(10);
   expect(minutes).toBeLessThanOrEqual(60);
   expect(typeof conf, 'conf_threshold is one number').toBe('number');
-  expect(selected, 'selected_checkpoint').not.toBe('');
+  expect(selected, 'selected_checkpoint names the Validation Set (TEST-PLAN: เลือกจาก Validation)').toMatch(/validation/i);
   expect(nTrain).toBe(1547);
   expect(nVal).toBe(486);
   expect(nTest, 'no Test Set entries').toBe(0);

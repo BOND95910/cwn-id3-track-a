@@ -2,13 +2,14 @@
 
 **วันที่รัน:** 2026-12-15 14:12 (Asia/Bangkok) · ใช้เวลารวม 11.2 นาที  
 **ผู้รัน:** Claude Code (Claude Opus 5.5) ตามที่ผู้สอบสั่ง · รันแบบ black-box (อ่านเฉพาะ `docs/` ที่อนุญาต · `test/` · `docker-compose.yml` · `.env.example` · ไม่เปิด `BUGS-SECRET.md` และโค้ดเว็บ)  
-**ที่มาของตัวเลข:** ตารางทั้งหมดสร้างจาก `test/e2e/results.json` ด้วย `test/e2e/make_report.py` · สาเหตุของข้อที่ไม่ผ่านอยู่ใน `test/e2e/failure-classes.json`
+**ที่มาของตัวเลข:** ตารางทั้งหมดสร้างจาก `test/e2e/results.json` ด้วย `test/e2e/make_report.py` · สาเหตุของข้อที่ไม่ผ่านอยู่ใน `test/e2e/failure-classes.json`  
+**TC-ART-1:** รันแยกเมื่อ 2026-12-20 02:56 (Asia/Bangkok) หลังจบระยะ M ตามแผนหัวข้อ 1.2 · ผลมาจาก `test/e2e/results-art.json` (รอบที่ 2 `results-art-run2.json`) แทนผล "ยังไม่รัน" ของรอบ D4
 
 ## 1. สภาพแวดล้อม
 
 | เรื่อง | ค่า |
 |---|---|
-| ระบบที่ทดสอบ | `hw/app` โหมดจำลอง · `docker compose -p cwn-a-e2e up -d --build` · `.env` คัดจาก `.env.example` (`AI_MODE=mock` · `BUG_MODE=0` · `ENABLE_TEST_API=1` · `MOCK_DELAY_MS=200`) · commit `9ee133d` ตาม `build-stamp` (HEAD ตอนสร้างรายงาน `0a3a74a`) |
+| ระบบที่ทดสอบ | `hw/app` โหมดจำลอง · `docker compose -p cwn-a-e2e up -d --build` · `.env` คัดจาก `.env.example` (`AI_MODE=mock` · `BUG_MODE=0` · `ENABLE_TEST_API=1` · `MOCK_DELAY_MS=200`) · commit `9ee133d` ตาม `build-stamp` (HEAD ตอนสร้างรายงาน `43b05f4`) |
 | URL | `http://127.0.0.1:3430` · ก่อนทุก Test Case `POST /api/test/reset` (ยกเว้น TC-ART-1) |
 | เครื่องมือ | Windows 11 · Docker Desktop · Node v24.14.0 · `@playwright/test` 1.65.0 · Chromium (headless) · viewport 1280 × 720 · workers 1 · retries 0 · video on |
 | ไฟล์ทดสอบ | `test/e2e/fixtures/make_fixtures.py` (Pillow: JPEG 640 × 360 · ไฟล์ G2 ขนาดตรงไบต์ · ไฟล์ปลอม · PNG) |
@@ -18,7 +19,7 @@
 
 | ทั้งหมด | ผ่าน | ไม่ผ่าน | ยังไม่รัน |
 |---|---|---|---|
-| 80 | 77 | 2 | 1 |
+| 80 | 78 | 2 | 0 |
 
 | สาเหตุของข้อที่ไม่ผ่าน | จำนวน |
 |---|---|
@@ -29,7 +30,7 @@
 | ระดับ | ผ่าน / ทั้งหมด |
 |---|---|
 | Must | 64 / 66 |
-| Should | 13 / 14 |
+| Should | 14 / 14 |
 
 ## 3. ผลรายข้อ (เรียงตาม TEST-PLAN)
 
@@ -114,23 +115,23 @@
 | 77 | TC-SEC-1 | Should | ผ่าน | 4.1 | [`evidence/gif/TC-SEC-1.gif`](../evidence/gif/TC-SEC-1.gif) (4.1 วิ · 432 KB) |  |  |
 | 78 | TC-API-1 | Must | ผ่าน | 4.2 | [`evidence/gif/TC-API-1.gif`](../evidence/gif/TC-API-1.gif) (3.2 วิ · 378 KB) |  |  |
 | 79 | TC-BUG-1 | Should | ผ่าน | 4.7 | [`evidence/gif/TC-BUG-1.gif`](../evidence/gif/TC-BUG-1.gif) (5.2 วิ · 505 KB) |  |  |
-| 80 | TC-ART-1 | Should | ยังไม่รัน | 0.0 | — | ยังไม่รัน | รอระยะ M · ยังไม่มี GIF |
+| 80 | TC-ART-1 | Should | ผ่าน | 1.8 | [`evidence/gif/TC-ART-1.gif`](../evidence/gif/TC-ART-1.gif) (1.6 วิ · 652 KB) |  | รันแยกหลังจบระยะ M 2026-12-20 02:56 (`e2e/results-art.json`) |
 
 ## 4. Exit Criteria (TEST-PLAN หัวข้อ 4.2)
 
 | # | เงื่อนไข | ค่าที่ต้องได้ | ผลจริง | สรุป |
 |---|---|---|---|---|
 | E1 | Must ผ่าน (BUG_MODE=0) | 100% (66 จาก 66) | 64 จาก 66 (97.0%) · ไม่ผ่าน: TC-G12-3 (เว็บผิด), TC-TEL-1 (เว็บผิด) | **ไม่ผ่าน (not met)** |
-| E2 | Should ผ่าน · ข้อไม่ผ่านจัดสาเหตุครบ | ≥ 90% (≥ 13 จาก 14) | 13 จาก 14 (92.9%) · ยังไม่จัดสาเหตุ 0 ข้อ | ผ่าน (met) |
+| E2 | Should ผ่าน · ข้อไม่ผ่านจัดสาเหตุครบ | ≥ 90% (≥ 13 จาก 14) | 14 จาก 14 (100.0%) · ยังไม่จัดสาเหตุ 0 ข้อ | ผ่าน (met) |
 | E3 | ข้อบกพร่อง Critical/High ที่เปิด | 0 · Medium ≤ 2 | High/Critical 0 (—) · Medium 0 | ผ่าน (met) |
 | E4 | ชุด 30 รายการจบครบ (TC-G1-3) | ≤ 15 วินาที | 2.4 วินาที | ผ่าน (met) |
 | E5 | รัน 2 รอบติดกัน ผลรายข้อตรงกัน | 100% (flaky 0) | รอบ 1 กับรอบ 2 ต่างกัน 0 ข้อ จาก 80 | ผ่าน (met) |
-| E6 | มีผลใน TEST-REPORT และมี GIF · GIF ≤ 20 วินาที | 100% | มีผล 79 จาก 80 · มี GIF 79 จาก 80 (ไม่มี: TC-ART-1 · ยังไม่รัน) · GIF ยาวเกิน 20 วิ 0 ไฟล์ | **ไม่ผ่าน (not met)** |
+| E6 | มีผลใน TEST-REPORT และมี GIF · GIF ≤ 20 วินาที | 100% | มีผล 80 จาก 80 · มี GIF 80 จาก 80 · GIF ยาวเกิน 20 วิ 0 ไฟล์ | ผ่าน (met) |
 | E7 | FR (15) และ BR (16) มี Test Case ≥ 1 | 100% (31 จาก 31) | FR 15/15 · BR 16/16 | ผ่าน (met) |
 
-**สรุป Exit Criteria:** ยังไม่ผ่าน: E1, E6
+**สรุป Exit Criteria:** ยังไม่ผ่าน: E1
 
-GIF 79 ไฟล์ · รวม 45.5 MB (เพดาน 90 MB) · ใหญ่สุด 2173 KB (เพดาน 3 MB) · ยาวสุด 9.6 วินาที
+GIF 80 ไฟล์ · รวม 46.1 MB (เพดาน 90 MB) · ใหญ่สุด 2173 KB (เพดาน 3 MB) · ยาวสุด 9.6 วินาที
 
 ## 5. ข้อผิดพลาดของแผนและสิ่งที่สคริปต์ทำต่างจากแผน
 
@@ -139,7 +140,7 @@ GIF 79 ไฟล์ · รวม 45.5 MB (เพดาน 90 MB) · ใหญ่
 - **แผนขาดขั้น · `SEED` เกิน 200 รายการปกติ (TC-RES-2):** รอบลองแรก `SEED(staff1: 300 ไฟล์ · 10 ชุด)` ส่งติดกันแล้วชุดที่ 7 ได้ `429` เพราะ G6 (P + n > 200) ซึ่งเว็บทำถูก · จัดเป็นสคริปต์ผิดในรอบลองและแก้แล้ว: ก่อนส่งชุดที่ทำให้ยอดเกิน 200 สคริปต์รอจน `telemetry-pending` + 30 ≤ 200 (อ่านจาก `/telemetry` ด้วย `admin1`) ทุกชุดยังต้องได้ `201` เหมือนเดิม · แผนควรระบุการรอนี้
 - **ส่วนที่สคริปต์ทำเพิ่มจากแผน (ไม่กระทบ assertion):** TC-FO-1 หลัง `docker compose start mock-ai-1` สั่ง `restart nginx` ด้วย (เหตุผลเดียวกับข้อ DELAY) · TC-LB-1 ตรวจเสริมนอกเบราว์เซอร์โดยอ่าน `hw/app/logs/nginx_access.log` ตามที่แผนเขียน (กรองเฉพาะบรรทัด `/v1/detect` ตั้งแต่เริ่มข้อ) · ไฟล์ภาพทั่วไปใช้ไบต์ JPEG 640 × 360 ไฟล์เดียวกันภายใต้ชื่อไฟล์ตามแผน (mock อ่านเฉพาะชื่อไฟล์ · TEST-DATA หัวข้อ 1) ส่วนไฟล์ G2 ใช้ไฟล์ขนาดตรงไบต์ที่ `make_fixtures.py` สร้าง
 - **TC-G5-5 (60,000 ms ตรงตัว):** ผ่านทั้ง 2 รอบ (`OK` `data-original-status=OK` `data-attempts=1`) · แผนหัวข้อ 1.1 ระบุเองว่าเส้นระดับมิลลิวินาทีแข่งกันระหว่าง timeout ของ Dispatcher กับ NGINX ผลนี้จึงยืนยันได้แค่ว่าเว็บไม่ตัดที่ 60 วินาทีพอดีใน 2 รอบนี้
-- **TC-ART-1:** ยังไม่รัน · รอระยะ M (ยังไม่มี `hw/results/train/`) · ทดสอบอ่านไฟล์ทั้ง 3 ตรวจ sha256 กับ `evidence/live/heartbeat.jsonl` (จาก `$HEARTBEAT` หรือ branch `evidence-live`) และแสดงทุกข้อบนหน้าเว็บก่อน assert จึงมีวิดีโอและ GIF · ชื่อ key ตรวจกับไฟล์จากการซ้อม `train.py` บน CPU แล้ว (`seed` · `epochs` · `train_seconds` · `conf_threshold` · `selected_checkpoint`) · ลองรันกับไฟล์ซ้อม (4 epoch) ได้ไม่ผ่านเฉพาะ `epochs 4 (>= 10)` ตามคาด และไม่มี heartbeat ได้ไม่ผ่านพร้อมข้อความบอกวิธีหา
+- **TC-ART-1 (รันแยก 20 ธ.ค. หลังจบระยะ M · `e2e/results-art.json` และรอบที่ 2 `e2e/results-art-run2.json`):** ผ่านทั้ง 2 รอบ · อ่าน `hw/results/train/` ที่ commit แล้ว และเทียบ sha256 ของไฟล์ทั้ง 3 กับค่า**ล่าสุด**ของไฟล์นั้นใน `evidence/live/heartbeat.jsonl` (branch `evidence-live` `a154443` · 910 บรรทัด) · ค่าที่อ่านได้: seed 4201905768 · 24 epoch · เทรน 10.5 นาที · `conf_threshold` 0.35 · `selected_checkpoint` best.pt epoch 23 เลือกบน Validation · split train 1,547 · val 486 · ไม่มี test · **แก้สคริปต์ก่อนรัน 2 จุด:** (1) รุ่นเดิมตรวจแค่ว่า sha256 ปรากฏที่ใดก็ได้ใน heartbeat จึงผ่านแม้ค่าล่าสุดเป็นค่าอื่น (ลองต่อบรรทัดค่า `000…` ของ `train-config.json` ท้าย heartbeat แล้วรุ่นเดิมยังผ่าน) · แก้ให้เทียบค่าล่าสุดตามกติกา README แล้วรุ่นใหม่ไม่ผ่านกับ heartbeat นั้น (2) เพิ่มการตรวจว่า `selected_checkpoint` ระบุ Validation ตามผลที่คาดในแผน · **ส่วนที่สคริปต์ไม่ได้ตรวจ:** "ไม่มีรายการของ Test Set หรือชุดวัดผลลับ" ตรวจครั้งเดียวด้วยสคริปต์นอก repository เพราะต้องใช้ชุดข้อมูลและชุดวัดผลลับบนเครื่องผู้สอบ: id และ sha256 ใน `split.json` ตรงกับโฟลเดอร์ `train/` (1,547) และ `valid/` (486) ของ soda-bottles v4 ครบทุกภาพ และ sha256 ของภาพชุดวัดผลลับอยู่ใน `split.json` 0 จาก 200 · โฟลเดอร์ `test/` ถูกลบตอนเตรียมข้อมูล จึงเทียบกับ Test Set ตรง ๆ ไม่ได้ ข้อสรุปว่าไม่มี Test Set อาศัยว่า split ทางการของ Roboflow ไม่ซ้อนกัน
 - **GIF:** เริ่มที่เฟรมแรกที่ไม่ใช่หน้าว่าง (ขั้นเตรียมข้อมูลผ่าน API ไม่อยู่ใน GIF) และจบ 1.5 วินาทีหลังป้าย `rec-end` · Chromium ไม่ส่งเฟรมระหว่างที่หน้าว่างรอเตรียมข้อมูล และบางข้อที่เปลี่ยนหน้าเร็วมากเห็นเฉพาะหน้าสุดท้าย (เช่น TC-G10-1 เห็นเฉพาะ `/report` ที่เป็นผลของข้อ) · ไม่มี GIF ใดต้องเร่งความเร็วหรือตัดทิ้ง
 
 ## 6. วิธีรันซ้ำ
@@ -150,5 +151,8 @@ cd ../test/e2e && npm ci && python fixtures/make_fixtures.py
 npx playwright test                       # -> results.json + test-results/*/video.webm
 python make_gifs.py                       # -> ../../evidence/gif/TC-*.gif
 VIDEO=off RESULTS_JSON=results-run2.json npx playwright test   # รอบที่ 2 สำหรับ E5
+# TC-ART-1 หลังจบระยะ M (อ่าน heartbeat จาก branch evidence-live: git fetch origin evidence-live)
+RESULTS_JSON=results-art.json npx playwright test 05-art.spec.ts && python make_gifs.py results-art.json
+VIDEO=off RESULTS_JSON=results-art-run2.json npx playwright test 05-art.spec.ts
 python -X utf8 make_report.py             # -> ../TEST-REPORT.md
 ```
