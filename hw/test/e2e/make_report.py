@@ -4,6 +4,8 @@
 
 Inputs: results.json (D4 run, BUG_MODE=0) · results-run2.json (2nd run for E5, optional) ·
 results-art.json / results-art-run2.json (TC-ART-1 run after phase M, optional; replaces its D4 skip) ·
+results-postfix.json + results-retest-telemetry.json (full rerun and 2-TC retest after fix 35775c0, optional;
+section 4.1 only, the D4 tables stay as run) ·
 failure-classes.json (class + one-line reason for every failed Test Case, written after analysing the run) ·
 ../TEST-PLAN.md (level Must/Should, traceability) · ../../evidence/gif/*.gif
 """
@@ -81,6 +83,21 @@ def sh(*cmd, cwd=None):
 RESULT = {"passed": "ผ่าน", "failed": "ไม่ผ่าน", "timedOut": "ไม่ผ่าน (หมดเวลา)", "interrupted": "ไม่ผ่าน (ถูกขัดจังหวะ)"}
 
 
+def outcome(r):
+    if r["status"] == "skipped":
+        return "skipped"
+    return "passed" if r["status"] == "passed" else "failed"
+
+
+def tally(res, plan):
+    """[passed, total] per level."""
+    level = {"Must": [0, 0], "Should": [0, 0]}
+    for tc, p in plan.items():
+        level[p["level"]][1] += 1
+        level[p["level"]][0] += outcome(res[tc]) == "passed"
+    return level
+
+
 def started_at(stats):
     return datetime.fromisoformat(stats["startTime"].replace("Z", "+00:00")).astimezone(BKK)
 
@@ -112,21 +129,14 @@ def main():
     lines = []
     w = lines.append
 
-    def outcome(r):
-        if r["status"] == "skipped":
-            return "skipped"
-        return "passed" if r["status"] == "passed" else "failed"
-
     count = {"passed": 0, "failed": 0, "skipped": 0}
     by_class = {}
-    level = {"Must": [0, 0], "Should": [0, 0]}
+    level = tally(res, plan)
     table = []
     for n, tc in enumerate(ids, 1):
         r, p = res[tc], plan[tc]
         o = outcome(r)
         count[o] += 1
-        level[p["level"]][1] += 1
-        level[p["level"]][0] += o == "passed"
         g = gif_info(tc)
         gif = f"[`{g['path']}`](../{g['path']}) ({g['s']:.1f} วิ · {g['kb']:.0f} KB)" if g else "—"
         cls, why = "", ""
@@ -234,6 +244,42 @@ def main():
     w("")
     w(f"GIF {len(gifs)} ไฟล์ · รวม {sum(g['kb'] for g in gifs) / 1024:.1f} MB (เพดาน 90 MB) · ใหญ่สุด {max((g['kb'] for g in gifs), default=0):.0f} KB (เพดาน 3 MB) · ยาวสุด {max((g['s'] for g in gifs), default=0):.1f} วินาที")
     w("")
+
+    # ---------- 4.1 after the fixes in failure-classes.json: E1/E2/E4/E5 from the rerun; the D4 table above stays as run ----------
+    post_path = HERE / "results-postfix.json"
+    if post_path.exists():
+        pstats, post = load(post_path)
+        post.update(art)
+        _, retest = load(HERE / "results-retest-telemetry.json")
+        (pm_ok, pm_all), (ps_ok, ps_all) = tally(post, plan).values()
+        p_fail = [t for t in ids if plan[t]["level"] == "Must" and outcome(post[t]) != "passed"]
+        p_unclassified = [t for t in ids if plan[t]["level"] == "Should" and outcome(post[t]) == "failed" and t not in classes]
+        pe4 = post.get("TC-G1-3", {}).get("ann", {}).get("elapsed-ms")
+        diff = [t for t in retest if outcome(retest[t]) != outcome(post[t])]
+        regif = [t for t in retest if (GIF_DIR / f"{t}-retest.gif").exists()]
+        pbuilt = re.search(r"commit=([0-9a-f]{7})", post.get("TC-SYS-1", {}).get("ann", {}).get("build-stamp", ""))
+        post_crit = [
+            ("E1", f"{pm_ok} จาก {pm_all} ({pm_ok / pm_all:.1%})" + (f" · ไม่ผ่าน: {', '.join(p_fail)}" if p_fail else ""), pm_ok == pm_all),
+            ("E2", f"{ps_ok} จาก {ps_all} ({ps_ok / ps_all:.1%}) · ยังไม่จัดสาเหตุ {len(p_unclassified)} ข้อ", ps_ok >= 0.9 * ps_all and not p_unclassified),
+            ("E4", f"{int(pe4) / 1000:.1f} วินาที" if pe4 else "ไม่มีค่า", bool(pe4) and int(pe4) <= 15000),
+            ("E5", f"ข้อที่แก้ {len(retest)} ข้อ ({', '.join(retest)}) รันซ้ำใน `e2e/results-retest-telemetry.json` · ต่างจากรอบหลังแก้ {len(diff)} ข้อ", not diff),
+        ]
+        carried = {c[0]: c[4] for c in crit if c[0] in ("E3", "E6", "E7")}
+        post_met = all(c[2] for c in post_crit) and all(carried.values()) and len(regif) == len(retest)
+        fixed = {t: c["fixed"] for t, c in classes.items() if not t.startswith("_") and c.get("fixed")}
+        w(f"### 4.1 Exit Criteria หลังแก้ {' · '.join(f'`{x}`' for x in sorted(set(fixed.values())))} ({' · '.join(fixed)})")
+        w("")
+        w(f"รันทั้งชุดซ้ำเมื่อ {started_at(pstats):%Y-%m-%d %H:%M} (Asia/Bangkok) แบบไม่อัดวิดีโอ บน build " + (f"`{pbuilt.group(1)}`" if pbuilt else "?") + f" ตาม `build-stamp` (ทำไมไม่ใช่ commit ที่แก้: หัวข้อ 5 ข้อแรก) (`e2e/results-postfix.json`: ผ่าน {pstats['expected']} · ไม่ผ่าน {pstats['unexpected']} · ยังไม่รัน {pstats['skipped']}) · TC-ART-1 ใช้ผลรอบแยกหลังจบระยะ M · ตารางข้างบนคงผลรอบ D4 ไว้ตามที่รันจริง")
+        w("")
+        w("| # | ผลจริงหลังแก้ | สรุป |")
+        w("|---|---|---|")
+        for cid, got, met in post_crit:
+            w(f"| {cid} | {got} | {'ผ่าน (met)' if met else '**ไม่ผ่าน (not met)**'} |")
+        w("")
+        w(f"E3 · E6 · E7 ไม่ขึ้นกับรอบที่รัน จึงใช้ผลตารางข้างบน ({' · '.join(f'{k} ' + ('ผ่าน' if v else 'ไม่ผ่าน') for k, v in carried.items())}) · ข้อที่แก้มี GIF รอบตรวจซ้ำ {len(regif)} จาก {len(retest)} ข้อ (" + " · ".join(f"`evidence/gif/{t}-retest.gif`" for t in regif) + ")")
+        w("")
+        w(f"**สรุป Exit Criteria หลังแก้:** {'ผ่านครบทุกข้อ' if post_met else 'ยังไม่ผ่าน'}")
+        w("")
     notes = classes.get("_notes", [])
     if notes:
         w("## 5. ข้อผิดพลาดของแผนและสิ่งที่สคริปต์ทำต่างจากแผน")
@@ -249,6 +295,10 @@ def main():
     w("npx playwright test                       # -> results.json + test-results/*/video.webm")
     w("python make_gifs.py                       # -> ../../evidence/gif/TC-*.gif")
     w("VIDEO=off RESULTS_JSON=results-run2.json npx playwright test   # รอบที่ 2 สำหรับ E5")
+    w("# หัวข้อ 4.1 หลังแก้เว็บ (docker compose -p cwn-a-e2e up -d --build ใหม่ก่อน)")
+    w("VIDEO=off RESULTS_JSON=results-postfix.json npx playwright test")
+    w("RESULTS_JSON=results-retest-telemetry.json npx playwright test -g \"TC-G12-3|TC-TEL-1\" && python make_gifs.py results-retest-telemetry.json")
+    w("# แล้วเปลี่ยนชื่อ GIF 2 ไฟล์นั้นเป็น ../../evidence/gif/<TC>-retest.gif (ไม่ทับ GIF ของรอบ D4)")
     w("# TC-ART-1 หลังจบระยะ M (อ่าน heartbeat จาก branch evidence-live: git fetch origin evidence-live)")
     w("RESULTS_JSON=results-art.json npx playwright test 05-art.spec.ts && python make_gifs.py results-art.json")
     w("VIDEO=off RESULTS_JSON=results-art-run2.json npx playwright test 05-art.spec.ts")
