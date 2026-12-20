@@ -1,0 +1,6 @@
+2026-12-19T19:22:31Z
+$ vastai show instances
+╭─ Results Summary ──╮
+│ Total: 0 instances │
+╰────────────────────╯
+No instances found.
