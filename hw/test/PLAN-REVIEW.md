@@ -1,6 +1,6 @@
 # PLAN-REVIEW · ตรวจไขว้ Test Plan (D3) · CoolerCheck ข้อ 10
 
-## ผู้เขียนและผู้ตรวจ (ตรงกับ `ledger.jsonl`)
+## ผู้เขียนและผู้ตรวจ (ตรงกับ `hw/test/agent-team/*/ledger.jsonl` ของ 2 run ข้างล่าง · ไม่ใช่ `hw/agent-team/ledger.jsonl` ซึ่งเป็นของระยะ B)
 
 | บทบาท | บัญชี | CLI | ค่าย | โมเดล | แถวใน ledger |
 | --- | --- | --- | --- | --- | --- |
@@ -8,7 +8,7 @@
 | ผู้ตรวจไขว้ | `cyolo1` | `codex` (Codex CLI) | OpenAI | `gpt-6-luna` | `D2#r1` · `D2#r2` · `D3FIX#r1` |
 
 - รันด้วย `agent-team` (`team.py run`) แบบ node `type: review` (worker = yolo · reviewer = cyolo)
-- หลักฐาน: `agent-team/cwn-a-d23-20261215-133229/` (รอบ 1–2) และ `agent-team/cwn-a-d3fix-20261215-134800/` (รอบ 3) · ผลตรวจฉบับเต็มอยู่ใน `out/*.review.md` · คำตอบผู้เขียนอยู่ใน `out/*.work.md`
+- หลักฐาน: [`hw/test/agent-team/cwn-a-d23-20261215-133229/ledger.jsonl`](agent-team/cwn-a-d23-20261215-133229/ledger.jsonl) (รอบ 1–2) และ [`hw/test/agent-team/cwn-a-d3fix-20261215-134800/ledger.jsonl`](agent-team/cwn-a-d3fix-20261215-134800/ledger.jsonl) (รอบ 3) · ผลตรวจฉบับเต็มอยู่ใน `out/*.review.md` · คำตอบผู้เขียนอยู่ใน `out/*.work.md`
 - workspace ของทั้ง 2 run มีเฉพาะ `docs/` (ไม่มี `BUGS-SECRET.md`) · `spec/` · `test/CHARTERS.md` · `test/EXPLORATION.md` · ไม่มีโค้ดเว็บ
 
 ## ข้อที่ผู้ตรวจแจ้งและผลการแก้
