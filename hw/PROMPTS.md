@@ -397,3 +397,226 @@ Do NOT open or grep anything else: in particular never read hw/docs/BUGS-SECRET.
 ## Report back (short)
 Counts for BUG_MODE=0 (pass/fail by class) and BUG_MODE=1 (failing TC ids, your N of 3), GIF count and largest GIF size, and any plan mistakes you found. Do not commit; the caller commits.
 ~~~~
+
+## ระยะ M · C · E (เซสชันหลัก)
+
+Claude Code (Claude Opus 5.5) ทำระยะ M · C · E ในเซสชันหลักตามพรอมต์ของผู้ใช้ด้านล่าง (ข้อความเต็ม · เวลา UTC จาก transcript) · ขั้นย่อยบนเครื่องเช่าทำตามแผนใน repository นี้ ไม่ได้มีพรอมต์แยกต่อขั้น · คำตอบของ AI อยู่ใน `results/answers/M1-M4.md` · `C1-C5.md` · `E1-E3.md`
+
+### ก่อนเช่าเครื่อง (ใช้ร่วมกันทั้ง 2 ข้อ: ลงชื่อเข้า Vast · ตรวจการเบลอสำหรับวิดีโอย้อนตรวจ · ขั้นที่เหลือ · ทำไม M4 ต้องดูด้วยตา)
+
+#### 2026-12-18 06:28:43 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ทำข้อ 2 ก่อน ต้องทำอะไรบ้าง
+~~~~
+
+#### 2026-12-18 06:37:02 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+เปิดเวปให้ผมเลย เดี๋ยว Login ให้
+~~~~
+
+#### 2026-12-18 06:38:16 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+login แล้ว ทำต่อเลย
+~~~~
+
+#### 2026-12-18 06:40:52 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ทำไมต้องให้ผมดูเองนะ ตรวจให่เลยไม่ได้หรอ
+~~~~
+
+#### 2026-12-18 06:47:30 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+หรือจริงๆต้องทำหลังจากเติมเครดิต และเช้า gpu แล้ว
+~~~~
+
+#### 2026-12-18 06:49:18 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+เหลือ step อะไรอีกบ้าง แล้วนอกจากเติมเครดิต แล้วยังต้องรออะไรเพิ่มอีกบ้าง
+~~~~
+
+#### 2026-12-18 06:50:53 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+แปลหน่อย
+~~~~
+
+#### 2026-12-18 06:53:58 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ทำไม M4 ถึงดูให้ผมไม่ได้
+~~~~
+
+### M1–M4 · เทรน · วัดผล · เทียบ Baseline
+
+#### 2026-12-19 17:23:14 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+เติมเครดิตแล้ว รัน probe อีกรอบเลย และอาจารย์เลื่อนส่งเป็นวันพุธที่ 23 แทน เพราะเติมเครดิตมาให้ช้า และ 3$ พอใช้ไหม
+~~~~
+
+#### 2026-12-19 17:31:58 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+หรือไปใช้ https://modal.com/pricing เพราะมันฟรี 30$ เดือนแรก
+~~~~
+
+#### 2026-12-19 17:36:31 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+งั้นใช้ vast เหมือนเดิม เช่าเครื่อง 3090 ข้อ 10 เลย ผมต้องทำอะไรต่อไหม
+~~~~
+
+#### 2026-12-19 19:17:30 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+<pasted_content id="e07e">
+[{"id":"0e857d35","true":{"cola":6,"fanta":6,"sprite":6},"true_status":"WARN","model_status":"OK","cause":"กรอบหลอก/นับซ้ำ","note":"sprite 6"},{"id":"b00d0c32","true":{"cola":3,"fanta":4,"sprite":3},"true_status":"WARN","model_status":"WARN","cause":"กรอบหลอก/นับซ้ำ","note":"sprite 3"},{"id":"66ec620d","true":{"cola":6,"fanta":6,"sprite":6},"true_status":"WARN","model_status":"OK","cause":"กรอบหลอก/นับซ้ำ","note":"sprite 6"},{"id":"49512bbb","true":{"cola":4,"fanta":4,"sprite":4},"true_status":"WARN","model_status":"WARN","cause":"ตกหล่น: แสงสะท้อน/มืด/เบลอ","note":"fanta 4, sprite 4"},{"id":"8966cfcd","true":{"cola":6,"fanta":6,"sprite":6},"true_status":"WARN","model_status":"WARN","cause":"กรอบหลอก/นับซ้ำ","note":"cola 6"},{"id":"09e6251c","true":{"cola":6,"fanta":6,"sprite":6},"true_status":"WARN","model_status":"WARN","cause":"","note":""},{"id":"f450b6a9","true":{"cola":3,"fanta":3,"sprite":3},"true_status":"ALERT","model_status":"ALERT","cause":"","note":""},{"id":"e4b4be9a","true":{"cola":3,"fanta":3,"sprite":3},"true_status":"ALERT","model_status":"ALERT","cause":"","note":""},{"id":"c2462807","true":{"cola":3,"fanta":3,"sprite":3},"true_status":"ALERT","model_status":"ALERT","cause":"","note":""},{"id":"bba3adf3","true":{"cola":4,"fanta":5,"sprite":4},"true_status":"WARN","model_status":"WARN","cause":"","note":""},{"id":"b90114c1","true":{"cola":4,"fanta":5,"sprite":4},"true_status":"WARN","model_status":"WARN","cause":"กรอบหลอก/นับซ้ำ","note":"cola 4"},{"id":"4338db29","true":{"cola":4,"fanta":4,"sprite":4},"true_status":"WARN","model_status":"WARN","cause":"กรอบหลอก/นับซ้ำ","note":"cola 4, sprite 4"},{"id":"5b65fa4e","true":{"cola":4,"fanta":4,"sprite":4},"true_status":"WARN","model_status":"WARN","cause":"","note":""},{"id":"f3cf367b","true":{"cola":4,"fanta":4,"sprite":4},"true_status":"WARN","model_status":"WARN","cause":"ตกหล่น: แสงสะท้อน/มืด/เบลอ","note":"cola 4"},{"id":"45e4b745","true":{"cola":4,"fanta":4,"sprite":4},"true_status":"WARN","model_status":"WARN","cause":"ตกหล่น: กระป๋องถูกบัง/ซ้อนกัน","note":"cola 4, fanta 4"},{"id":"21db3363","true":{"cola":4,"fanta":4,"sprite":4},"true_status":"WARN","model_status":"WARN","cause":"ตกหล่น: กระป๋องถูกบัง/ซ้อนกัน","note":"fanta 4"},{"id":"fa3d1f32","true":{"cola":3,"fanta":3,"sprite":3},"true_status":"ALERT","model_status":"WARN","cause":"ตกหล่น: กระป๋องถูกบัง/ซ้อนกัน","note":"cola 3"},{"id":"340eb894","true":{"cola":3,"fanta":3,"sprite":3},"true_status":"ALERT","model_status":"ALERT","cause":"","note":""},{"id":"73ed6493","true":{"cola":5,"fanta":6,"sprite":6},"true_status":"WARN","model_status":"WARN","cause":"กรอบหลอก/นับซ้ำ","note":"cola 5, sprite 6"},{"id":"ad569a79","true":{"cola":6,"fanta":6,"sprite":6},"true_status":"WARN","model_status":"WARN","cause":"ตกหล่น: แสงสะท้อน/มืด/เบลอ","note":"cola 6, fanta 6"}]
+</pasted_content id="e07e">
+~~~~
+
+### C1–C5 · Deploy · Serving · Failover
+
+ระยะ C ทำในรอบเช่าเครื่องเดียวกับระยะ M ตามพรอมต์ 2026-12-19 17:36 (`งั้นใช้ vast เหมือนเดิม เช่าเครื่อง 3090 ข้อ 10 เลย`) · คำตอบของรอบนั้นอยู่ใน `M1-M4.md`
+
+### E1–E3 · ปิดงาน · ตรวจก่อนส่ง · ส่งมอบ
+
+#### 2026-12-20 15:34:48 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+1. ทำตามที่แนะนำเลย
+2. ไม่เป็นไร มีเกินได้ แค่อย่าขาด
+3. ได้ ทำรวดเดียวก่อนส่งก็ได้
+- Export vast_billing.csv ได้เลย
+- ก่อนทำข้อ 8 ให้ fable มาตรวจข้อ 10 แล้วให้คะแนนหน่อย แล้วมีอะไรที่เราสามารถแก้ตามได้ไหม ข้อ 8 จะได้ติดปัญหาน้อยลง
+~~~~
+
+#### 2026-12-20 15:48:38 UTC · พรอมต์ที่ Claude Code ส่งให้ sub-agent (model `fable` · Fable grades item 10 repo)
+
+~~~~text
+You are grading a final-homework submission the way the instructor's grader would, then telling the examinee what they can still fix. Work read-only. Write prose in English; quote Thai only when you cite it.
+
+## The submission
+Item 10 "CoolerCheck" (track A: YOLO11s object detection on a drinks cooler + a Next.js web app + NGINX serving on 2 rented GPUs). Deadline 2026-12-23. Today is 2026-12-20.
+- Repo: `C:\src\cwn-track-a`, branch `main` at HEAD `c5e5799`. It is ahead of `origin/main` on purpose: main is pushed only near the deadline, so grade the local HEAD.
+- Evidence branch: `origin/evidence-live` (already fetched, tip `a154443`). There is also a closing commit `10de156` that has not been pushed yet. It is in the worktree `<scratchpad>\ev-a` and adds `evidence/live/instances_empty.txt`, `vast_backcheck.mp4` and `vast_billing.csv`.
+- The GPU run finished on 2026-12-19, 17:40 to 19:22Z, on Vast instance 66817048 (2× RTX 3090). The instance is destroyed.
+- Run-day logs on our machine: `C:\src\cwn-run-a\` (box-logs/, capture-*.log, e2e-chain*.log, results/ = a copy of the rented machine's `~/hw/results`).
+- Status and plan: `C:\src\cwn-final-plan.md`. Section 6 covers the item 10 run, section 10 the GPU-day order, and line ~156 the lessons learned so far.
+
+## Not done yet, by plan (Dec 22–23)
+1. Push `10de156` to evidence-live.
+2. Delete the GitHub token `hw-evidence-3a`.
+3. Write `hw/results/cost.md` from `vast_billing.csv`.
+4. Write `DELIVERY.md` (phase E, E3a/E3b).
+5. Add the prompts for phases M, C and E to `hw/PROMPTS.md`. It is generated by `make_prompts*.py` in the scratchpad.
+6. Tag `hw-final` and create the Release with best.pt and baseline.pt.
+7. Push main.
+
+For each of these, score it 0 as it stands now, then say what it needs to get full marks.
+
+## The rules
+- `C:\src\Teaching_CWN2026\05_Final_Homework\README.md` is the source of truth. The parts that matter most:
+  - lines ~860-900: the repository layout;
+  - :902: K1–K15, what hw_checker checks;
+  - :922-1030: the 100-point rubric and the deductions;
+  - :1031: red flags;
+  - :1052: the self-check before submitting;
+  - the evidence system, steps 1–7 (~:560-700).
+- `C:\src\Teaching_CWN2026\05_Final_Homework\problems\10_coolercheck.md` is the problem statement.
+
+## What I want back
+1. **A score row for every rubric row** (A, B, M, C, D, V and E sub-rows, plus deductions). Give:
+   - max points;
+   - your expected points now;
+   - expected points once items 1–7 above are done properly;
+   - the evidence: a `file:line`, or a command you ran and what it printed;
+   - one line of reasoning.
+
+   Label each deduction **PROVEN** (you ran something or read the exact line that shows it) or **HYPOTHESIS** (say what would confirm it). Where hw_checker recomputes something (K7, K8, K9, K10, K11, K12, K15), recompute it yourself with a short Python script in your scratch dir rather than trusting `summary.json` or the reports.
+
+   V (the instructor's mock-mode test suite V1–V17 in GitHub Actions) cannot be run here. Estimate it from the web code and the D4 Playwright results, and label it HYPOTHESIS.
+2. **Totals:** now and projected.
+3. **Fixes for item 10 that can still be made before 2026-12-23.** Rank them by points at risk divided by effort. Each needs the concrete change and where to make it. Rules for what counts:
+   - Anything that needs the GPU again is not possible; say so.
+   - The committed files under `hw/results/` must equal their latest sha256 in `evidence/live/heartbeat.jsonl` (README:620). So a fix that edits a recorded results file is not allowed; flag it if that is the only way.
+   - evidence-live may only receive the closing files (README:602).
+4. **Lessons for item 8**, which rents its GPU on 2026-12-21. Item 8 is "ReceiptRush", track B: Qwen3-VL-2B + LoRA, repo `C:\src\cwn-track-b`, problem `problems\08_*.md`. List what went wrong or nearly went wrong on the item 10 run, found from the run logs, the audit log rows of phase `gpu-a` in `C:\src\.audit\cwn-final-pre-gpu.tsv`, and the plan's lessons line. Then check whether item 8's code and run order (`C:\src\cwn-track-b\hw\app\ai\*`, plan section 10) still has the same weakness. Give `file:line` in cwn-track-b and the fix.
+
+   Also list any rubric rows where item 10 lost points that item 8 could still protect before its run, e.g. something that must be captured during the run and cannot be backfilled.
+5. **Only after you have scored**, open these prior reviews and say which of their items are still open:
+   - `C:\src\cwn-review-fable-a.md` (Dec 15, before the GPU run);
+   - `C:\src\cwn-grade-pre-gpu.md`.
+
+   Do not read them earlier; I want your score not anchored on theirs.
+6. **Finally**, read the audit-log rows of phases `close-a` and `postfix-a` (the last few rows of the TSV). Flag any claim whose evidence pointer does not show what the row says.
+
+Write the full review to `C:\src\cwn-review-fable-a2.md`. Return a compact version as your final message: the score table, the totals, the top fixes, and the item 8 lessons. Keep the file pointers.
+
+## Hard limits (breaking one can cost the examinee the exam)
+- **Read-only.** In `C:\src\cwn-track-a`, `C:\src\cwn-track-b` and the `ev-a` worktree:
+  - no edits, commits, pushes, checkouts, stashes or worktree changes;
+  - no `git fetch`;
+  - no network calls of any kind;
+  - no docker, no vastai, no `gh`.
+
+  The only files you may create are `C:\src\cwn-review-fable-a2.md` and files under `<scratchpad>\fable-a2\`. Use `git show <rev>:<path>` or `git -C ... log` to read other revisions.
+- **Never open or print:** `C:\src\cwn-final.env`, anything under `C:\src\cwn-secrets\`, any `.env` file.
+- **Never view image or video content** (Read on a .jpg/.png/.gif/.mp4, or frame extraction) from:
+  - `C:\src\cwn-t0\` (the hidden eval set);
+  - `C:\src\cwn-run-a\m4\`;
+  - `hw/evidence/gif/gpu-e2e.gif`;
+  - `evidence/live/timelapse/frames/eval_*`.
+
+  These can show hidden-set images. Hashing or listing those files is fine. Train timelapse frames, TC-*.gif, gpu-load.gif and gpu-failover.gif are fine to view.
+- You may read `hw/docs/BUGS-SECRET.md` to grade D5. Do not suggest any change to `hw/test/BUG-HUNT.md` that uses its content, because D5 must stay blind.
+- Do not modify `recorder.py`. The split rule: never use the official test split.
+~~~~
+
+#### 2026-12-21 03:53:10 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ทำเลย ปิดงานข้อ 10 ได้เลยไหมก่อนทำข้อ 8 หรือต้องรออะไรอีก
+~~~~
+
+#### 2026-12-21 08:57:48 UTC · พรอมต์ที่ Claude Code ส่งให้ sub-agent (model `fable` · Fable grades item 10 submission)
+
+~~~~text
+You are grading a student's final-homework submission, read-only, as a strict instructor would. Output a score sheet and the points lost. Today is Mon 2026-12-21 ~09:00Z; deadline Wed 2026-12-23 (the instructor extended it from 20 Dec; README still shows the old date, ignore that).
+
+## What is being graded
+- Course README with the full rubric (100 points per item): `C:\src\Teaching_CWN2026\05_Final_Homework\README.md` (rubric table "เกณฑ์คะแนน"; hw_checker K1–K15 around line 902). Read the rubric yourself.
+- Problem file for item 10 "CoolerCheck", track A (YOLO11s): `C:\src\Teaching_CWN2026\05_Final_Homework\problems\10_coolercheck.md`.
+- Student repo: `C:\src\cwn-track-a` (git). Grade local `main` at commit `182ece9` (use `git show 182ece9:<path>` if the working tree moves: another session is adding PROMPTS.md phases M/C/E, results/answers/M*/C*/E*.md, submission.json `hw_final_commit`, tag `hw-final`, a push and a Release with best.pt/baseline.pt in parallel — treat those as about to be done and score them as done, but flag anything in the rubric that depends on them). Work is under `hw/`.
+- Evidence branch (pushed, closed): `origin/evidence-live` at `10de156` (`git -C C:\src\cwn-track-a show origin/evidence-live:<path>`): heartbeat.jsonl, timelapse, vast_instance_start/end.json, instances_empty.txt, vast_backcheck.mp4, vast_billing.csv.
+- The GPU machine is destroyed; nothing GPU-side can be re-run.
+
+## Hard rules
+- Read-only: do not edit, commit, push, tag, or create files; no `docker`, `vastai`, `gh`, or anything that starts services. `git fetch` is fine.
+- Do NOT open/view any image or video that may contain hidden-set images: anything under `C:\src\cwn-t0\`, `C:\src\cwn-run-a\`, `hw/evidence/gif/gpu-*.gif`, timelapse frames/mp4. Text/JSON/CSV/MD are fine. Never send repo content to any external service.
+- Do not read `C:\src\cwn-final.env` or `C:\src\cwn-secrets\`; never print key/token values.
+- The hidden answer key is not available; estimate hidden-set rows (C2b/C2c/M4b via K9) from repo evidence (e.g. COMPARE.md eye-check section, agreement between baseline and trained predictions) and say it is an estimate.
+
+## Produce (under ~1,200 words)
+1. Hard fails / integrity flags first (K1–K15 FAIL conditions, secrets or personal paths in committed files, phase/timing problems), with evidence.
+2. Score table: every rubric code → max · estimate · PASS/RISK/FAIL · evidence (file:line or the command + output). Recompute what you can (metrics from val_predictions.jsonl, summary.json from loadgen_raw.jsonl, request_id joins against nginx_access.log, cost.md vs vast_billing.csv rows, results/ sha vs latest heartbeat sha, timelapse chain/K15). Mark recomputed vs read-only.
+3. Total as a range, and a list of every point lost or at risk with the reason.
+4. Anything still fixable before the deadline without a GPU, by points per effort.
+~~~~
+
+#### 2026-12-21 08:55:21 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+รวม 2 ข้อได้ กี่คะแนน แล้วโดนหักตรงไหนบ้าง
+ส่วน 3 ข้อนี้ทำได้เลย
+- push main ทั้ง 2 repo, ติด tag hw-final และสร้าง Release ข้อ 8 แนบ adapter.tar.gz
+- PROMPTS.md ระยะ M/C/E และคำตอบของทั้ง 2 ข้อ
+- ยืนยันวิธีกรอก hw_final_commit (แบบเดียวกับข้อ 10)
+ข้อนี้ให้ดูอะไร
+- ดูด้วยตา: vast_backcheck.mp4 และภาพ timelapse 3 ภาพ เทียบ loss และ util กับล็อก
+~~~~
