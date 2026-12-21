@@ -20,7 +20,7 @@
 | `BUG_MODE=0` รอบ 2 (`e2e/results-run2.json`) | 77 | 2 | 1 |
 | `BUG_MODE=1` (`evidence/bughunt/results.json`) | 74 | 5 | 1 |
 
-- ไม่ผ่านทั้ง 2 โหมด: TC-G12-3 · TC-TEL-1 (จัดเป็น **แผนผิด** ใน `TEST-REPORT.md`: แผนคาด `upstream-row` ทันทีหลัง RESET) → ไม่เกี่ยวกับ `BUG_MODE` ไม่นับ
+- ไม่ผ่านทั้ง 2 โหมด: TC-G12-3 · TC-TEL-1 (รอบ D4 จัดเป็นแผนผิด · 16 ธ.ค. จัดใหม่เป็น **เว็บผิด** และแก้แล้วใน `35775c0` ตาม `TEST-REPORT.md` · ไม่ผ่านเพราะ `upstream-row` 0 แถวหลัง RESET) → ไม่เกี่ยวกับ `BUG_MODE` ไม่นับ
 - ยังไม่รันทั้ง 2 โหมด: TC-ART-1 (รอระยะ M)
 - **ไม่ผ่านเฉพาะ `BUG_MODE=1`: TC-R1-5 · TC-R3-3 · TC-G4-1** · ไม่มีข้อที่ผ่านเฉพาะ `BUG_MODE=1`
 
